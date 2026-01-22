@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Video Editor Project Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between bg-white dark:bg-[#111318] p-4 shrink-0">
+<div class="flex flex-col gap-6">
+<!-- Branding -->
+<div class="flex gap-3 items-center px-2">
+<div class="bg-primary rounded-lg p-2 text-white flex items-center justify-center">
+<span class="material-symbols-outlined">movie_edit</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">VideoPro Editor</h1>
+<p class="text-slate-500 dark:text-[#9ca6ba] text-xs font-normal">Professional Suite</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">home</span>
+<p class="text-sm font-medium">Home</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">dashboard_customize</span>
+<p class="text-sm font-medium">Templates</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">folder_open</span>
+<p class="text-sm font-medium">Assets</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">menu_book</span>
+<p class="text-sm font-medium">Tutorials</p>
+</div>
+</nav>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+<p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">My Collections</p>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary cursor-pointer">
+<span class="material-symbols-outlined text-xs">circle</span>
+<p class="text-sm">Marketing</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-primary cursor-pointer">
+<span class="material-symbols-outlined text-xs">circle</span>
+<p class="text-sm">YouTube Channel</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-white text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                    Settings
+                </button>
+<button class="w-full flex items-center justify-center gap-2 rounded-lg py-3 bg-primary text-white text-sm font-bold tracking-tight hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+                    Upgrade to Pro
+                </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-8 py-4 sticky top-0 z-10">
+<div class="flex items-center gap-6 flex-1">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight shrink-0">Dashboard</h2>
+<div class="max-w-md w-full">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border-none text-sm placeholder:text-slate-500 focus:ring-2 focus:ring-primary/50 transition-all text-white" placeholder="Search projects, templates..." type="text"/>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2 rounded-lg text-sm font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+                        New Project
+                    </button>
+<div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<button class="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 bg-cover bg-center cursor-pointer" data-alt="User avatar profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCp-9GykwynBqmX73z5fedsD5kVK8nwxirwk1nstajPfWXWk_uhppYclS5Pj2TYA7mcTSpzFt4K1AEdv-ZYd4FTxZqJ0zv1Gpv0Md1AzsHWTUIeKtUJnepc7HgxwCaFK18rfa_GlIsTRhcHRv2zt5Kt8-G1gTlwh2JQDHAWb6AtU5DMGb9lyeP7jMJ0gfyrc_YqfG0NU0mcrEu-oppGxhlz3-DRKDEFiOaHT89-sQHpE-MOw6eVTpnfsyirSLQNdySRiey25hK_NjAR");'></div>
+</div>
+</header>
+<div class="px-8 pb-12">
+<!-- Section Header - Recent -->
+<div class="flex items-center justify-between mt-8 mb-4">
+<h3 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">Recent Projects</h3>
+<button class="text-sm font-medium text-primary hover:underline">View All</button>
+</div>
+<!-- Project Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- New Project Card -->
+<div class="group relative flex flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-800 hover:border-primary/50 hover:bg-primary/5 transition-all cursor-pointer aspect-video bg-white/50 dark:bg-white/5">
+<div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</div>
+<p class="text-sm font-semibold text-slate-600 dark:text-slate-400">Start from Scratch</p>
+</div>
+<!-- Project Card 1 -->
+<div class="group flex flex-col gap-3">
+<div class="relative w-full aspect-video bg-cover bg-center rounded-xl overflow-hidden shadow-sm group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300" data-alt="Marketing video project preview with cinematic landscape" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAt_u1gMFBhuonPcWugm8ayrLX83ekKhA3p5IqHBYXW0BToCCVutIJFT4pq_M9yIgX_BQqodkp3t1S50NM386NuxCTgv-pdnIgyuXQH0cbVS-jciIP_2385kQ4FcViOizHn2LghsNLqmC4bAYGQKlajMZA6Id3npwX4B1NPybgAPl-8w-aH-jhqH3VhSy2pxE62oSImBNnontS1s2X3iruFG6wz-3pNfcxrIIetjO1Gty40AW7FI6RTHfK1NlU3pJqWjF22nytGdu3u");'>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+<button class="p-2 bg-white rounded-full text-slate-900 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+<button class="p-2 bg-white rounded-full text-slate-900 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<div class="absolute bottom-2 right-2 px-2 py-1 bg-black/70 rounded text-[10px] font-bold text-white uppercase tracking-widest">04:20</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-900 dark:text-white text-sm font-semibold group-hover:text-primary transition-colors">Marketing Promo V1</p>
+<p class="text-slate-500 dark:text-[#9ca6ba] text-xs mt-1">Edited 2 hours ago</p>
+</div>
+<button class="text-slate-400 hover:text-slate-900 dark:hover:text-white">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group flex flex-col gap-3">
+<div class="relative w-full aspect-video bg-cover bg-center rounded-xl overflow-hidden shadow-sm group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300" data-alt="Summer vacation vlog thumbnail with beach and palm trees" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCWqR4hl8jw1gkZICl0mmIDGgsRDqO2WiDxFKHvcBNPQcV8IQ58Xhh267tbj_-kOYBWs9HCdtOh8MqXfdSjlofUdXOca0KTsrbcJoVdeGBteUXyygWHQYWr7i7dTAoSzG-J1BKZWUdYkz7EnPfKSD6moj7wL6mj9eQa3MnjWFuiX9z4uRLdYUp-tbQ1IY88avW0p_L7JvbXoWpFQmlnrdsk9tMMtasQTII1nZBWMPKfDxEVcaMSI3H8vmibyAo9dbCo70_wC6UdOnXV");'>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+<button class="p-2 bg-white rounded-full text-slate-900 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+<button class="p-2 bg-white rounded-full text-slate-900 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<div class="absolute bottom-2 right-2 px-2 py-1 bg-black/70 rounded text-[10px] font-bold text-white uppercase tracking-widest">12:15</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-900 dark:text-white text-sm font-semibold group-hover:text-primary transition-colors">Summer Vacation 2023</p>
+<p class="text-slate-500 dark:text-[#9ca6ba] text-xs mt-1">Edited 1 day ago</p>
+</div>
+<button class="text-slate-400 hover:text-slate-900 dark:hover:text-white">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="group flex flex-col gap-3">
+<div class="relative w-full aspect-video bg-cover bg-center rounded-xl overflow-hidden shadow-sm group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300" data-alt="Product launch teaser with glowing abstract lines" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_jyb7oFQBLJi0P-v1Cmy_QK6Ogbz2YJ08eT-AoTcSIn7IAJZUvj3We2vvlWExB9yX43GeSWYyW9KZZ6s_ry4MtZv-kgbMlguHQ4yVczHkJpPQA8_6TAjQYCTH9SgASBUfloalFhxkJcavQOIk-Rho5uI31nFYwLQ4ATv1G6J5ssKaNpGRh3rFMZR4_87fz4mczsUu2dga3cFn4DIaBNuEXpVIp9SL9gY8nKCWsPdJuMDEz9eVZuD4l7aDpO6qCffoLfs_XO8MGOaW");'>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+<button class="p-2 bg-white rounded-full text-slate-900 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+<button class="p-2 bg-white rounded-full text-slate-900 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<div class="absolute bottom-2 right-2 px-2 py-1 bg-black/70 rounded text-[10px] font-bold text-white uppercase tracking-widest">00:30</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-900 dark:text-white text-sm font-semibold group-hover:text-primary transition-colors">Product Launch Teaser</p>
+<p class="text-slate-500 dark:text-[#9ca6ba] text-xs mt-1">Edited 3 days ago</p>
+</div>
+<button class="text-slate-400 hover:text-slate-900 dark:hover:text-white">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Templates Section -->
+<div class="mt-16">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Start with a Template</h3>
+<div class="flex gap-2">
+<button class="p-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-900 dark:hover:text-white">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-900 dark:hover:text-white">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4">
+<!-- Template 1 -->
+<div class="flex flex-col gap-2 group cursor-pointer">
+<div class="w-full aspect-[9/16] bg-slate-200 dark:bg-slate-800 rounded-lg overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2">
+<p class="text-[10px] font-bold text-white uppercase">Instagram Reel</p>
+</div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">auto_fix_high</span>
+</div>
+</div>
+<p class="text-xs font-medium text-center">Fast Cut Action</p>
+</div>
+<!-- Template 2 -->
+<div class="flex flex-col gap-2 group cursor-pointer">
+<div class="w-full aspect-[9/16] bg-slate-200 dark:bg-slate-800 rounded-lg overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2">
+<p class="text-[10px] font-bold text-white uppercase">TikTok Trend</p>
+</div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">auto_fix_high</span>
+</div>
+</div>
+<p class="text-xs font-medium text-center">Smooth Transitions</p>
+</div>
+<!-- Template 3 -->
+<div class="flex flex-col gap-2 group cursor-pointer">
+<div class="w-full aspect-[9/16] bg-slate-200 dark:bg-slate-800 rounded-lg overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2">
+<p class="text-[10px] font-bold text-white uppercase">YouTube Short</p>
+</div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">auto_fix_high</span>
+</div>
+</div>
+<p class="text-xs font-medium text-center">Minimalist Reveal</p>
+</div>
+<!-- Template 4 -->
+<div class="flex flex-col gap-2 group cursor-pointer">
+<div class="w-full aspect-[9/16] bg-slate-200 dark:bg-slate-800 rounded-lg overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2">
+<p class="text-[10px] font-bold text-white uppercase">Stories</p>
+</div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">auto_fix_high</span>
+</div>
+</div>
+<p class="text-xs font-medium text-center">Lifestyle Vlog</p>
+</div>
+<!-- Template 5 -->
+<div class="flex flex-col gap-2 group cursor-pointer">
+<div class="w-full aspect-[9/16] bg-slate-200 dark:bg-slate-800 rounded-lg overflow-hidden relative border border-primary/30 flex items-center justify-center bg-primary/5">
+<span class="material-symbols-outlined text-primary text-3xl">add_circle</span>
+<div class="absolute bottom-2 left-2 right-2">
+<p class="text-[10px] font-bold text-primary text-center uppercase">Browse More</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tutorials Section -->
+<div class="mt-16 bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-8 border border-slate-200 dark:border-slate-800">
+<div class="flex flex-col md:flex-row gap-8 items-center">
+<div class="flex-1">
+<span class="px-3 py-1 rounded-full bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider">Tutorial Hub</span>
+<h3 class="text-2xl font-bold mt-3 mb-4">Master Color Grading in 5 Minutes</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Learn how to use our professional toolset to create cinematic looks for your videos. From basic LUTs to advanced curve adjustments.</p>
+<button class="bg-primary text-white px-6 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">play_circle</span>
+                                Watch Tutorial
+                            </button>
+</div>
+<div class="w-full md:w-[400px] shrink-0 aspect-video rounded-xl overflow-hidden bg-cover bg-center border-4 border-white dark:border-slate-800 shadow-2xl" data-alt="Tutorial video showing color correction tools and curves" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA8joUnNYU4yLAfYQwFqi9d_hLMQLWhbJs7ZqRK2S3QxO_5hRTx75yMBVdCY6h_IXqiLFaoaQxljUGuHLFgWXxn31SnXv5KMA8epmcg_KgxpKfrg76Mn9YQRSGAHM88G7SHo9RThr4o_KAdCi0tFLA9-ZVs8aYRFV3yk6hZucxskUwSL2Y8zEh5UrGSFzjZYSRc69xgxlUqVevTgHuUO6yIkt4EFAj8PMQ1A1mSRvm5ywye2FQ5I4gaCFPsN-Ti0tY4bahkMs811a7W");'>
+<div class="w-full h-full flex items-center justify-center bg-black/20 group hover:bg-black/0 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40">
+<span class="material-symbols-outlined text-white text-4xl">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

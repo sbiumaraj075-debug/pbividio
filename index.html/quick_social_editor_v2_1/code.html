@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quick Social Editor V2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #282e39;
+            border-radius: 10px;
+        }
+        .vertical-aspect {
+            aspect-ratio: 9 / 16;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-white/10 px-6 py-3 bg-background-light dark:bg-background-dark">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">movie_edit</span>
+</div>
+<div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">Quick Social Editor V2</h2>
+<div class="flex items-center gap-1">
+<span class="text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Quick Mode</span>
+</div>
+</div>
+</div>
+<div class="flex flex-1 justify-center max-w-md mx-8">
+<div class="flex flex-wrap gap-2 items-center">
+<a class="text-white/50 text-sm font-medium hover:text-white transition-colors" href="#">My Projects</a>
+<span class="text-white/30 text-sm font-medium">/</span>
+<span class="text-white text-sm font-medium">Summer Reel 2024</span>
+<span class="material-symbols-outlined text-white/50 text-sm">edit</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 mr-4 border-r border-white/10 pr-4">
+<button class="p-2 hover:bg-white/5 rounded-lg text-white/70 hover:text-white">
+<span class="material-symbols-outlined">cloud_done</span>
+</button>
+<button class="p-2 hover:bg-white/5 rounded-lg text-white/70 hover:text-white">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-white/5 text-white text-sm font-bold hover:bg-white/10 transition-all">
+<span class="truncate">Advanced</span>
+</button>
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+<span class="truncate">Export</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border border-white/20" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuASW4RVhkB5QDl3PvHPIKTOM_MJZ_dQjrpk4mnNlfp2xcq1qCocEfUyHiKIP2fIStpWhi-TT8xDujLq4TdY8M89cqpwLYID_9vKxJWFf9kDU6y4GBoSF9Xc4fqW2tL1ypnuBHjg-e5AKYGh_bXawA3NExGA4TNOuqRRC_qiZwsB6hibQfidVgn2wUCWy7-fcuFzaANdWb4kSmkpsEs-PeIKTKs-KLuSL1p9qnNSIVd_P4-aqQcrPu1eQoA617nzUGVIpac6emAazBLR");'></div>
+</div>
+</header>
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Sidebar: Storyboard -->
+<aside class="w-72 border-r border-white/10 flex flex-col bg-background-light dark:bg-background-dark">
+<div class="p-4 border-b border-white/10 flex justify-between items-center">
+<h3 class="font-bold text-sm uppercase tracking-widest text-white/50">Storyboard</h3>
+<span class="text-xs text-primary font-bold">4 Clips</span>
+</div>
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 custom-scrollbar">
+<!-- Storyboard Clip 1 -->
+<div class="group relative rounded-xl overflow-hidden border-2 border-primary bg-white/5 p-1 transition-all cursor-move">
+<div class="aspect-video bg-cover bg-center rounded-lg relative" data-alt="Beach sunset video thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrErkwQr6DHa2exUB4be95WMm1Nx0E3hMf5WgZY4t33RtezFl5kSP2Tdc7zwhx4K1_Bf924cK3e7dZS43nBHx_9bI70HNbg80dv9fb6w95zTHN0-M2dcchxv2-7sGZsanjezYg820fgPD6lnZCQaTrlI2N6CoRz8XjTHanNtIo1dtR64FNISz_stwYLwjVBsW-d960WPMdXIghhj4zGc1F4NHko90-inVDngVyfNRo-rrDcFjvdtgAzMiXlMwfU5bzZgxOroHdxm7T');">
+<div class="absolute bottom-1 right-1 bg-black/60 text-[10px] px-1.5 py-0.5 rounded text-white">0:08</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/20 transition-opacity">
+<span class="material-symbols-outlined text-white">drag_indicator</span>
+</div>
+</div>
+<div class="px-2 py-2 flex items-center justify-between">
+<span class="text-xs font-medium truncate">Sunset_Beach.mp4</span>
+<span class="material-symbols-outlined text-xs text-white/30">more_vert</span>
+</div>
+</div>
+<!-- Storyboard Clip 2 -->
+<div class="group relative rounded-xl overflow-hidden border-2 border-transparent hover:border-white/20 bg-white/5 p-1 transition-all cursor-move">
+<div class="aspect-video bg-cover bg-center rounded-lg relative" data-alt="Surfing action video thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAmQGPo47396vSUgrc4hOjAe9Y5PiswLYJS49Iev4gQ_dxIIrzYEcJe2I_FKBZT7NeFLupja_E57EmuXjq3ysAIn7yrms-Q9oohvi0ZZQdDQnt03bfQPkcUPrBKy5yZHhjT86lEm5bxH96wkojC1ZztsF_nGj5E7-7vzHG7HpFoRdIq7yTXNpE8bFkEmhM7cy6zo7uBvOGvh-lJyxOH8Z0pMOVRTJnRKi5HanFELRjmrmCr9US57refxSPrXvv9yN4OMsWgtAYAIqT9');">
+<div class="absolute bottom-1 right-1 bg-black/60 text-[10px] px-1.5 py-0.5 rounded text-white">0:12</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/20 transition-opacity">
+<span class="material-symbols-outlined text-white">drag_indicator</span>
+</div>
+</div>
+<div class="px-2 py-2 flex items-center justify-between">
+<span class="text-xs font-medium truncate text-white/70">Big_Wave_Action.mp4</span>
+<span class="material-symbols-outlined text-xs text-white/30">more_vert</span>
+</div>
+</div>
+<!-- Storyboard Clip 3 -->
+<div class="group relative rounded-xl overflow-hidden border-2 border-transparent hover:border-white/20 bg-white/5 p-1 transition-all cursor-move">
+<div class="aspect-video bg-cover bg-center rounded-lg relative" data-alt="Friends laughing video thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAz6i0DPVuSDjSWqhAaXimkJbQ84yFxl_5xagPN9XpAvNDpqcaODZrQ81gOaBPgEnfnxHcQWstrOs4FOIC4GuPyN3v5Mqe_jMXUU8I_oTza-G8I87ObjuPoRMiwrqmbfibk2fzvKiaHlIDJm0OwBLfnS_KzvM1zI3bT08mdxcFecaWNRlwmcwob6UdZteDac7A5Kvvh6v-uUHaIaO79m49mRSxxA7wJLVhpbocUbgWgBSpAvJuodwKqkBH6Ya4kdZ-ZOIdafF9KisK1');">
+<div class="absolute bottom-1 right-1 bg-black/60 text-[10px] px-1.5 py-0.5 rounded text-white">0:05</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/20 transition-opacity">
+<span class="material-symbols-outlined text-white">drag_indicator</span>
+</div>
+</div>
+<div class="px-2 py-2 flex items-center justify-between">
+<span class="text-xs font-medium truncate text-white/70">Group_Laugh.mp4</span>
+<span class="material-symbols-outlined text-xs text-white/30">more_vert</span>
+</div>
+</div>
+<!-- Add Clip Button -->
+<button class="border-2 border-dashed border-white/10 rounded-xl py-8 flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-white/30 group-hover:text-primary transition-colors">add_circle</span>
+<span class="text-xs font-bold text-white/30 group-hover:text-white">Add Media</span>
+</button>
+</div>
+</aside>
+<!-- Center: Vertical Preview Window -->
+<section class="flex-1 flex flex-col items-center justify-center p-8 bg-black/30">
+<div class="relative w-full max-w-sm vertical-aspect bg-black rounded-xl overflow-hidden shadow-2xl shadow-black/50 border border-white/5">
+<!-- Video Content Placeholder -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Vertical mobile video preview of a beach" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC7RLzf-9AZk1VAm5z7Xy-2yk83KkyrfrNCs42AbXjsShpJQFGVoNz0zRt9vRToJm5cU0dxXoYCNgOt6LkNmDshZoePQNXFK-4d1qeuftX6XnKZEsezkul_yyUWPFkbgTad0XDnJKKC1HrZ-BRJYznPp-rpJfHM-lwQmH0twmpEHHUorcYNbJQSFlcKNljpX_Oed0I533FgPhk6cpw6_jG0Jc88X8VNXh4zVflMhoI_KmeLZwQChxVdmQhoO_isSNqcsfHF2UGyj_M5');">
+<!-- Overlay Controls (Simulated) -->
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="size-20 bg-black/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-4xl">play_arrow</span>
+</button>
+</div>
+<!-- Caption Preview -->
+<div class="absolute bottom-24 inset-x-0 flex justify-center px-8">
+<p class="text-center text-2xl font-black italic uppercase tracking-tighter text-yellow-400 drop-shadow-lg [text-shadow:_0_4px_4px_rgb(0_0_0_/_0.8)]">Summer vibes only!</p>
+</div>
+<!-- Video Progress -->
+<div class="absolute inset-x-0 bottom-0 px-6 py-6 bg-gradient-to-t from-black/80 to-transparent">
+<div class="flex items-center gap-4 group/slider">
+<div class="h-1 flex-1 bg-white/30 rounded-full relative">
+<div class="absolute left-0 inset-y-0 w-1/3 bg-primary rounded-full"></div>
+<div class="absolute left-1/3 top-1/2 -translate-y-1/2 size-3 bg-white rounded-full shadow-lg scale-0 group-hover/slider:scale-100 transition-transform"></div>
+</div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] font-bold text-white/80">00:02</span>
+<span class="text-[10px] font-bold text-white/80">00:08</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Playback Controls -->
+<div class="mt-6 flex items-center gap-8 px-6 py-3 bg-white/5 rounded-full border border-white/10 backdrop-blur-md">
+<button class="material-symbols-outlined text-white/50 hover:text-white transition-colors">replay_10</button>
+<button class="material-symbols-outlined text-white/50 hover:text-white transition-colors">skip_previous</button>
+<button class="size-10 bg-white text-black rounded-full flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined !text-2xl">play_arrow</span>
+</button>
+<button class="material-symbols-outlined text-white/50 hover:text-white transition-colors">skip_next</button>
+<button class="material-symbols-outlined text-white/50 hover:text-white transition-colors">forward_30</button>
+</div>
+</section>
+<!-- Right Sidebar: One-Tap Center -->
+<aside class="w-80 border-l border-white/10 flex flex-col bg-background-light dark:bg-background-dark">
+<!-- Tabs -->
+<div class="flex border-b border-white/10">
+<button class="flex-1 py-4 text-xs font-bold border-b-2 border-primary text-primary flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-lg">auto_fix_high</span>
+                    One-Tap
+                </button>
+<button class="flex-1 py-4 text-xs font-bold border-b-2 border-transparent text-white/50 hover:text-white flex flex-col items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-lg">music_note</span>
+                    Audio
+                </button>
+<button class="flex-1 py-4 text-xs font-bold border-b-2 border-transparent text-white/50 hover:text-white flex flex-col items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-lg">closed_caption</span>
+                    Text
+                </button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 custom-scrollbar">
+<!-- AI Captions Section -->
+<div class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-bold text-white">Auto-Captions</h4>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="border-2 border-primary rounded-lg p-2 bg-primary/10">
+<div class="h-12 bg-black/40 rounded flex items-center justify-center mb-1">
+<span class="text-xs font-black italic text-yellow-400">POP</span>
+</div>
+<span class="text-[10px] font-bold block text-center uppercase">Dynamic</span>
+</button>
+<button class="border border-white/10 rounded-lg p-2 hover:bg-white/5 transition-colors">
+<div class="h-12 bg-black/40 rounded flex items-center justify-center mb-1">
+<span class="text-[10px] font-medium text-white">Minimalist</span>
+</div>
+<span class="text-[10px] font-bold block text-center uppercase opacity-50">Clean</span>
+</button>
+</div>
+</div>
+<!-- Visual Effects Section -->
+<div class="mb-8">
+<h4 class="text-sm font-bold text-white mb-4">Trending Effects</h4>
+<div class="flex flex-col gap-2">
+<div class="group flex items-center gap-3 p-2 rounded-lg bg-white/5 border border-transparent hover:border-primary/50 transition-all cursor-pointer">
+<div class="size-12 rounded bg-cover bg-center" data-alt="VCR effect preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCAGHa6F8q1KHtzjZKSZl4K9MW07nSXHIoxAqyhbiv9vvyEtxXzmZkO8hZ8KZZVZAB23WWXJmQHXcuyxb-lqoL8vEpIPxb7SxN2a2_2zXpGgAxhWfyrDpULPsX5-XA1nCuEBAXaCWX5i4DctrS9k9aXwX_MAo2MmaDqBm50L8sAU2w7G6RZp_gnPNoy6fylAyQSSwTwgSZ5m1eHiRlW1tbvqBucNC6cmYouvlfFT5O_lf4NksMFNoqiPMXUvubJFTVtRpZpf6QKDrTQ');"></div>
+<div class="flex-1">
+<p class="text-xs font-bold">Retro VCR</p>
+<p class="text-[10px] text-white/50">90s aesthetic camcorder</p>
+</div>
+<span class="material-symbols-outlined text-white/30 group-hover:text-primary transition-colors">add_circle</span>
+</div>
+<div class="group flex items-center gap-3 p-2 rounded-lg bg-white/5 border border-transparent hover:border-primary/50 transition-all cursor-pointer">
+<div class="size-12 rounded bg-cover bg-center" data-alt="Cinematic bloom effect preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDGOVbgSv2RsDlKcLDEWGv0hk56rZEfUBX4P0eXfGDH2VFgwU711nysfrGT5ZTqyPHKAgV23YY0-oIQe57kiaH_lJyjSFiuQj7N1-X_zUgCAb0ymLt-LhLdntjHdJiR2WG2OYfESC29nPGuXj8U7_5cstZk4spYkvI2Dil6nupi2Kh-TH3k0eWsClItSflR5fNWRqCuFYvf0S1oR_4B3Y4mMC4Z8CeFebHb3-oNd35rLdRVNWiIePukOjSWlMYBCBz-FKrfy5EYzPtD');"></div>
+<div class="flex-1">
+<p class="text-xs font-bold">Dreamy Bloom</p>
+<p class="text-[10px] text-white/50">Soft focus and warm glow</p>
+</div>
+<span class="material-symbols-outlined text-white/30 group-hover:text-primary transition-colors">add_circle</span>
+</div>
+<div class="group flex items-center gap-3 p-2 rounded-lg bg-white/5 border border-transparent hover:border-primary/50 transition-all cursor-pointer">
+<div class="size-12 rounded bg-cover bg-center" data-alt="Glitch effect preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqx8FJJp-GXaDN1x45f8vj1qA5tiUjxYoXwce_RtsB_cD9FkjFc-CWWJLkZnkPFQ8XTzHTm1v7GP1NQhB8oV1dZ7qHkk0nxEkeykaJg6TBperk-YlywRrniac9pvaRG9Lgt27fpN9NWeMqV8KeZxjSm3uo6nKjNp1e4jaIszhA-vZnB2NmTCm7hFamGgD-wTm4fCXh4HwAtPnkzzEpV0L9SQDOfeBSB5hDjIbpkz-Jd2d_OtcjyRxubLYbzwKAfMY9G_WPSEN622Rt');"></div>
+<div class="flex-1">
+<p class="text-xs font-bold">Cyber Glitch</p>
+<p class="text-[10px] text-white/50">Digital distortion effects</p>
+</div>
+<span class="material-symbols-outlined text-white/30 group-hover:text-primary transition-colors">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Smart Music Selection -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-bold text-white">Audio Sync</h4>
+<span class="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-white/50">AI Recommended</span>
+</div>
+<div class="p-3 rounded-lg bg-primary/20 border border-primary/30 mb-2">
+<div class="flex items-center gap-3 mb-2">
+<div class="size-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined !text-lg">music_note</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold">Neon Summer Beats</p>
+<p class="text-[10px] text-primary">Electronic • 128 BPM</p>
+</div>
+<button class="material-symbols-outlined text-primary">pause_circle</button>
+</div>
+<div class="h-6 w-full flex items-end gap-[1px]">
+<div class="flex-1 h-3 bg-primary/40 rounded-t-sm"></div>
+<div class="flex-1 h-4 bg-primary/40 rounded-t-sm"></div>
+<div class="flex-1 h-2 bg-primary/40 rounded-t-sm"></div>
+<div class="flex-1 h-5 bg-primary/40 rounded-t-sm"></div>
+<div class="flex-1 h-6 bg-primary rounded-t-sm"></div>
+<div class="flex-1 h-4 bg-primary rounded-t-sm"></div>
+<div class="flex-1 h-2 bg-white/20 rounded-t-sm"></div>
+<div class="flex-1 h-5 bg-white/20 rounded-t-sm"></div>
+<div class="flex-1 h-3 bg-white/20 rounded-t-sm"></div>
+<div class="flex-1 h-4 bg-white/20 rounded-t-sm"></div>
+<div class="flex-1 h-2 bg-white/20 rounded-t-sm"></div>
+</div>
+</div>
+<button class="w-full py-2 text-[10px] font-bold uppercase tracking-wider text-white/50 hover:text-white transition-colors border border-white/10 rounded-lg">Browse more tracks</button>
+</div>
+</div>
+<div class="p-4 border-t border-white/10">
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-3 rounded-lg font-bold text-sm shadow-xl shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined !text-lg">magic_button</span>
+                    Apply All AI Enhancements
+                </button>
+</div>
+</aside>
+</main>
+<!-- Footer Status Bar -->
+<footer class="h-8 border-t border-white/10 bg-background-light dark:bg-background-dark px-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<div class="size-2 bg-green-500 rounded-full animate-pulse"></div>
+<span class="text-[10px] font-medium text-white/50 uppercase tracking-widest">Ready to export</span>
+</div>
+<div class="h-3 w-[1px] bg-white/10"></div>
+<span class="text-[10px] text-white/30">Total Duration: <span class="text-white/60">00:25</span></span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-white/30">
+<span class="material-symbols-outlined text-sm">remove_circle</span>
+<div class="w-24 h-1 bg-white/10 rounded-full relative">
+<div class="absolute left-0 inset-y-0 w-1/2 bg-white/30 rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-sm">add_circle</span>
+</div>
+<span class="text-[10px] font-bold text-white/50 uppercase">Zoom 50%</span>
+</div>
+</footer>
+</body></html>

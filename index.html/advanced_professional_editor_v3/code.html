@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced Professional Editor V3 - Timeline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1a1f2b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3b4354;
+            border-radius: 10px;
+        }
+        .clip-gradient-blue {
+            background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .clip-gradient-purple {
+            background: linear-gradient(90deg, #4c1d95 0%, #8b5cf6 100%);
+        }
+        .clip-gradient-green {
+            background: linear-gradient(90deg, #064e3b 0%, #10b981 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-white/10 px-4 py-2 bg-background-light dark:bg-background-dark shrink-0">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-sm font-bold tracking-tight">Advanced Pro V3</h2>
+</div>
+<nav class="flex items-center gap-4">
+<a class="text-xs font-medium text-slate-400 hover:text-white" href="#">File</a>
+<a class="text-xs font-medium text-slate-400 hover:text-white" href="#">Edit</a>
+<a class="text-xs font-medium text-slate-400 hover:text-white" href="#">Clip</a>
+<a class="text-xs font-medium text-white border-b-2 border-primary pb-0.5" href="#">Sequence</a>
+<a class="text-xs font-medium text-slate-400 hover:text-white" href="#">Graphics</a>
+<a class="text-xs font-medium text-slate-400 hover:text-white" href="#">View</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-white/5 rounded px-2 py-1">
+<span class="material-symbols-outlined text-slate-400 !text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-32 placeholder:text-slate-500" placeholder="Search commands..."/>
+</div>
+<div class="flex gap-2">
+<button class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded text-xs font-bold transition-colors">Render</button>
+<button class="bg-primary hover:bg-blue-600 px-3 py-1.5 rounded text-xs font-bold transition-colors">Export</button>
+</div>
+<div class="size-8 rounded-full bg-cover" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQdFleBDmn0lfExcHIjMx6JkROf2aCh1ULfj_l5Ttoj_uH8JDlENTykOQyEOxemaRc0jSzRgWa-5dukH8k8jx30tv2F1UQKNKtCT9TyLU540PGP6m4i0kbPnzafWb_kWiXzbG2BECUyeGqbgU2hw4wjBZj1UU18uBktWaRlBlXMlbP7Ln6iCoVpSPvXYpjvB6EnMMYxJnQ2D8VI_FmM1hypiQyOVryRZ49W2Zo6zzPRjg25zEHxcPTD_IDOpjESNLZR7Y5SsZ8ikZD");'></div>
+</div>
+</header>
+<!-- Secondary Workspace Bar -->
+<div class="flex items-center justify-between px-4 py-1.5 border-b border-white/5 bg-background-light dark:bg-background-dark shrink-0">
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-slate-500 font-mono">PROJECT:</span>
+<div class="flex items-center gap-1 text-[11px] font-medium">
+<span class="text-slate-400">Summer_Campaign_2024</span>
+<span class="text-slate-600">/</span>
+<span class="text-slate-400">Scenes</span>
+<span class="text-slate-600">/</span>
+<span class="text-white">Master_Edit_V3</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-[10px] font-mono text-slate-400">
+<div class="flex flex-col">
+<span class="text-slate-600 uppercase text-[8px]">Selection</span>
+<span>00:12:45:12</span>
+</div>
+<div class="flex flex-col border-l border-white/10 pl-4">
+<span class="text-slate-600 uppercase text-[8px]">Duration</span>
+<span class="text-primary">00:04:30:00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Sidebar: Assets & Tools -->
+<aside class="w-64 border-r border-white/10 flex flex-col bg-background-light dark:bg-background-dark shrink-0">
+<div class="p-3 border-b border-white/5">
+<h3 class="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-3">Project Assets</h3>
+<div class="grid grid-cols-5 gap-1 mb-4">
+<button class="bg-primary aspect-square rounded flex items-center justify-center"><span class="material-symbols-outlined !text-sm">near_me</span></button>
+<button class="bg-white/5 aspect-square rounded flex items-center justify-center hover:bg-white/10"><span class="material-symbols-outlined !text-sm">content_cut</span></button>
+<button class="bg-white/5 aspect-square rounded flex items-center justify-center hover:bg-white/10"><span class="material-symbols-outlined !text-sm">edit</span></button>
+<button class="bg-white/5 aspect-square rounded flex items-center justify-center hover:bg-white/10"><span class="material-symbols-outlined !text-sm">pan_tool</span></button>
+<button class="bg-white/5 aspect-square rounded flex items-center justify-center hover:bg-white/10"><span class="material-symbols-outlined !text-sm">zoom_in</span></button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<div class="p-2 space-y-1">
+<div class="flex items-center gap-2 px-2 py-1.5 rounded bg-primary/20 text-primary">
+<span class="material-symbols-outlined !text-sm">folder</span>
+<span class="text-xs font-medium">Main Footage</span>
+</div>
+<div class="pl-6 space-y-1">
+<div class="flex items-center gap-2 px-2 py-1 hover:bg-white/5 rounded cursor-pointer group">
+<span class="material-symbols-outlined text-slate-500 !text-sm">movie</span>
+<span class="text-[11px] text-slate-300 truncate flex-1">A001_C024_0325.mp4</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 hover:bg-white/5 rounded cursor-pointer group">
+<span class="material-symbols-outlined text-slate-500 !text-sm">movie</span>
+<span class="text-[11px] text-slate-300 truncate flex-1">A001_C025_0325.mp4</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 text-slate-400">
+<span class="material-symbols-outlined !text-sm">auto_awesome</span>
+<span class="text-xs font-medium">Video Effects</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 text-slate-400">
+<span class="material-symbols-outlined !text-sm">transition_fade</span>
+<span class="text-xs font-medium">Transitions</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 text-slate-400">
+<span class="material-symbols-outlined !text-sm">equalizer</span>
+<span class="text-xs font-medium">Audio Presets</span>
+</div>
+</div>
+</div>
+<div class="p-3 border-t border-white/5">
+<button class="w-full bg-white/5 hover:bg-white/10 border border-white/10 py-2 rounded text-[11px] font-bold">Import Media</button>
+</div>
+</aside>
+<!-- Center Viewports & Timeline Container -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Top Viewports -->
+<div class="flex-1 grid grid-cols-2 gap-px bg-white/5 p-1 min-h-[300px]">
+<!-- Source Monitor -->
+<div class="flex flex-col bg-background-dark">
+<div class="flex items-center justify-between px-3 py-1.5 border-b border-white/5">
+<span class="text-[10px] font-bold text-slate-500 uppercase">Source: CLIP_042.RAW</span>
+<span class="text-[10px] font-mono text-primary">00:01:22:04</span>
+</div>
+<div class="flex-1 relative bg-black flex items-center justify-center p-4">
+<div class="w-full h-full bg-cover rounded flex items-center justify-center" data-alt="Source monitor video preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCSI5jppkBCwMB0XprzdRgSTMx47D1OMt63jhfx-_EwloR6D3XwhYFOK03XFD5ca3zi5yrihYvdTwsAonruqTWL9XneoKicoXiSIgvNnt7ZCLwSyRktDG5Zndrm696lbpC_SV_VMDlz96tvQ7-g08uDpNSCEW1yeukL0yZL-8c4jlbfS4FMzovUUF_qIsfKUnTv4a_n5tjClGjZwIAs-C2fyzGkp4LdzpMtoTikFqpuX4cT1MmqP_vYSAJR_97G-Nidhd8w7U-Fq1Gv');">
+<button class="size-12 rounded-full bg-black/40 flex items-center justify-center border border-white/20 backdrop-blur-sm">
+<span class="material-symbols-outlined !text-2xl">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="p-2 flex flex-col gap-2">
+<div class="h-1 bg-white/10 rounded-full relative">
+<div class="absolute left-1/4 h-full w-1 bg-primary"></div>
+<div class="absolute left-[15%] right-[60%] h-full bg-primary/40"></div>
+</div>
+<div class="flex items-center justify-center gap-4 text-slate-400">
+<span class="material-symbols-outlined !text-sm">keyboard_double_arrow_left</span>
+<span class="material-symbols-outlined !text-sm">skip_previous</span>
+<span class="material-symbols-outlined !text-lg text-white">play_circle</span>
+<span class="material-symbols-outlined !text-sm">skip_next</span>
+<span class="material-symbols-outlined !text-sm">keyboard_double_arrow_right</span>
+</div>
+</div>
+</div>
+<!-- Program Monitor -->
+<div class="flex flex-col bg-background-dark">
+<div class="flex items-center justify-between px-3 py-1.5 border-b border-white/5">
+<span class="text-[10px] font-bold text-white uppercase">Program: MASTER_SEQUENCE</span>
+<span class="text-[10px] font-mono text-primary">00:04:12:15</span>
+</div>
+<div class="flex-1 relative bg-black flex items-center justify-center p-4">
+<div class="w-full h-full bg-cover rounded flex items-center justify-center" data-alt="Program monitor final output preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtaSBFhA-Y3g7VnyMXGXG6FtfLtFseQfSaiqvgtFkRwDI9OLxRQrN8H55wPTR7T1Re5YYcaO4bqe4VcHis7D-TqzixaSBCPNvdDw0SvcFyc_m0w3faaDe_JVAmkLymudfDxeF95DcKqy6GLgAQ9Kc0y9RBNfOFPjUlJoFbSUDyHEV-qP-Sn11uB2vuUh6vjFtkhwnEF6ZcOgi4TM9wg-qHckC3v0a5kcQgK7k7-4naat2y4yNzn_SbFiy-rF2_Q6MZ8l7tY-DpJBoH');">
+<div class="absolute top-2 left-2 px-2 py-0.5 bg-red-600 text-[8px] font-bold rounded">LIVE</div>
+</div>
+</div>
+<div class="p-2 flex flex-col gap-2">
+<div class="h-1 bg-white/10 rounded-full relative">
+<div class="absolute left-1/2 h-full w-1 bg-primary"></div>
+</div>
+<div class="flex items-center justify-between text-slate-400">
+<div class="flex items-center gap-2">
+<span class="text-[9px]">4K</span>
+<span class="text-[9px]">23.98 fps</span>
+</div>
+<div class="flex items-center justify-center gap-4">
+<span class="material-symbols-outlined !text-sm">bookmark</span>
+<span class="material-symbols-outlined !text-sm">skip_previous</span>
+<span class="material-symbols-outlined !text-xl text-white">pause_circle</span>
+<span class="material-symbols-outlined !text-sm">skip_next</span>
+<span class="material-symbols-outlined !text-sm">repeat</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined !text-sm">settings</span>
+<span class="material-symbols-outlined !text-sm">fullscreen</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Panel -->
+<div class="h-[350px] border-t border-white/10 bg-background-light dark:bg-background-dark flex flex-col">
+<div class="flex items-center gap-4 px-4 py-1 bg-white/5 border-b border-white/10 shrink-0">
+<div class="flex items-center gap-2">
+<button class="text-primary"><span class="material-symbols-outlined !text-sm">settings_input_component</span></button>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Advanced Timeline</span>
+</div>
+<div class="flex-1 flex items-center gap-6 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-2 border-b-2 border-primary py-1 px-2 whitespace-nowrap">
+<span class="text-[10px] text-white">Main Edit</span>
+<span class="material-symbols-outlined !text-[10px] text-slate-500">close</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 opacity-50 whitespace-nowrap">
+<span class="text-[10px] text-slate-400">Color Pass V2</span>
+<span class="material-symbols-outlined !text-[10px] text-slate-500">close</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 opacity-50 whitespace-nowrap">
+<span class="text-[10px] text-slate-400">Social Cut (1:1)</span>
+<span class="material-symbols-outlined !text-[10px] text-slate-500">close</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined !text-sm text-slate-500">history</span>
+<span class="material-symbols-outlined !text-sm text-slate-500">view_timeline</span>
+</div>
+</div>
+<!-- Timeline Tracks Area -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Track Headers -->
+<div class="w-48 border-r border-white/10 bg-white/5 flex flex-col text-[10px] shrink-0 custom-scrollbar overflow-y-auto">
+<!-- Video Tracks -->
+<div class="flex-1 flex flex-col">
+<div class="h-10 border-b border-white/5 flex items-center px-3 justify-between bg-white/5">
+<div class="flex gap-2">
+<span class="material-symbols-outlined !text-xs">visibility</span>
+<span class="font-bold">V3</span>
+</div>
+<span class="material-symbols-outlined !text-xs text-slate-500">lock_open</span>
+</div>
+<div class="h-10 border-b border-white/5 flex items-center px-3 justify-between">
+<div class="flex gap-2">
+<span class="material-symbols-outlined !text-xs text-primary">visibility</span>
+<span class="font-bold text-primary">V2</span>
+</div>
+<span class="material-symbols-outlined !text-xs text-slate-500">lock</span>
+</div>
+<div class="h-10 border-b border-white/10 flex items-center px-3 justify-between">
+<div class="flex gap-2">
+<span class="material-symbols-outlined !text-xs">visibility</span>
+<span class="font-bold">V1</span>
+</div>
+<span class="material-symbols-outlined !text-xs text-slate-500">lock_open</span>
+</div>
+<!-- Audio Tracks -->
+<div class="h-10 border-b border-white/5 flex items-center px-3 justify-between bg-primary/5">
+<div class="flex gap-2 font-bold">
+<span class="text-primary">M</span>
+<span class="text-slate-500">S</span>
+<span>A1</span>
+</div>
+<span class="material-symbols-outlined !text-xs text-slate-500">volume_up</span>
+</div>
+<div class="h-10 border-b border-white/5 flex items-center px-3 justify-between">
+<div class="flex gap-2 font-bold">
+<span class="text-slate-500">M</span>
+<span class="text-primary">S</span>
+<span>A2</span>
+</div>
+<span class="material-symbols-outlined !text-xs text-slate-500">volume_up</span>
+</div>
+</div>
+</div>
+<!-- Clips & Ruler -->
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- Ruler -->
+<div class="h-6 bg-white/10 border-b border-white/20 flex items-center font-mono text-[8px] text-slate-400 px-2 gap-20 overflow-hidden select-none shrink-0">
+<span>00:00:00:00</span>
+<span>00:01:00:00</span>
+<span>00:02:00:00</span>
+<span>00:03:00:00</span>
+<span>00:04:00:00</span>
+</div>
+<!-- Track Container -->
+<div class="flex-1 overflow-auto custom-scrollbar relative">
+<!-- Playhead line -->
+<div class="absolute left-1/3 top-0 bottom-0 w-[2px] bg-primary z-10 shadow-[0_0_8px_rgba(13,89,242,0.8)]">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-4 bg-primary rounded-b-sm flex items-center justify-center">
+<div class="w-0.5 h-2 bg-white/40"></div>
+</div>
+</div>
+<div class="flex flex-col min-w-[2000px]">
+<!-- V3 Track -->
+<div class="h-10 border-b border-white/5 relative bg-white/[0.02]">
+<div class="absolute left-[5%] w-[10%] h-8 top-1 rounded bg-white/20 border border-white/10 flex items-center px-2">
+<span class="text-[8px] font-bold uppercase opacity-50">Adj Layer</span>
+</div>
+</div>
+<!-- V2 Track -->
+<div class="h-10 border-b border-white/5 relative">
+<div class="absolute left-[15%] w-[25%] h-8 top-1 rounded clip-gradient-blue border border-white/20 flex items-center px-2 group">
+<span class="text-[9px] font-medium truncate">A001_C024_Aerial_Shot.mp4</span>
+<div class="ml-auto flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined !text-[10px]">key</span>
+<span class="material-symbols-outlined !text-[10px]">auto_fix_high</span>
+</div>
+</div>
+<div class="absolute left-[40.5%] w-[15%] h-8 top-1 rounded clip-gradient-blue border border-white/20 flex items-center px-2">
+<span class="text-[9px] font-medium truncate">A001_C028_CloseUp.mp4</span>
+</div>
+</div>
+<!-- V1 Track -->
+<div class="h-10 border-b border-white/10 relative">
+<div class="absolute left-0 w-[40%] h-8 top-1 rounded clip-gradient-purple border border-white/20 flex items-center px-2">
+<span class="text-[9px] font-medium truncate">Master_Base_Color.clip</span>
+</div>
+<div class="absolute left-[40.5%] w-[20%] h-8 top-1 rounded clip-gradient-green border border-white/20 flex items-center px-2">
+<span class="text-[9px] font-medium truncate">Interview_A_Side.mp4</span>
+</div>
+</div>
+<!-- Audio Tracks -->
+<div class="h-10 border-b border-white/5 relative bg-white/[0.03]">
+<div class="absolute left-[15%] w-[40.5%] h-8 top-1 rounded bg-sky-900/50 border border-sky-400/30 flex flex-col justify-center px-2">
+<span class="text-[8px] font-bold opacity-70">Ambience_Loop_01.wav</span>
+<div class="h-3 flex items-center gap-0.5 overflow-hidden">
+<div class="w-1 h-1 bg-sky-400/40 rounded-full"></div>
+<div class="w-full h-[1px] bg-sky-400/40"></div>
+</div>
+</div>
+</div>
+<div class="h-10 border-b border-white/5 relative">
+<div class="absolute left-[40.5%] w-[20%] h-8 top-1 rounded bg-emerald-900/50 border border-emerald-400/30 flex flex-col justify-center px-2">
+<span class="text-[8px] font-bold opacity-70">Voiceover_V2.wav</span>
+<div class="h-4 w-full bg-cover" data-alt="Audio waveform visualization" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAogAh2Aqh0Tg9nmQ0fyOs0QQyH5dJ4_K84uItZpwAQ7IaO5Lv_Vi9b8AFzowus2FSWzQHnZL2XHE9EH8Gwbw1gZbDhwrTEWThImGt8ova3Rohd05cLMX6CY6i1c0esl-S9MmPD9MkSeDJaSRJ00dAJ532IT5IFWC1f_r_meAI_enB4-rcI79Aa_ltznuX_OumtI-Mirrptg5XxcBd_TUVZvn3PIJWPm61dNRUfPleAk1Yu9CiQCiLELkZ1dC39vezSvHK7mz4b9ub9');"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Inspector & Mixer -->
+<aside class="w-72 border-l border-white/10 flex flex-col bg-background-light dark:bg-background-dark shrink-0">
+<div class="flex border-b border-white/5">
+<button class="flex-1 py-2 text-[10px] font-bold border-b-2 border-primary bg-white/5">INSPECTOR</button>
+<button class="flex-1 py-2 text-[10px] font-bold text-slate-500 hover:text-white">MIXER</button>
+<button class="flex-1 py-2 text-[10px] font-bold text-slate-500 hover:text-white">COLOR</button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-6">
+<!-- Transform Section -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h4 class="text-[10px] font-bold text-slate-400 tracking-wider">TRANSFORM</h4>
+<span class="material-symbols-outlined !text-sm text-slate-600">expand_less</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<label class="text-[11px] text-slate-400">Position</label>
+<div class="flex gap-2">
+<span class="bg-white/5 px-2 py-1 rounded text-[10px] font-mono border border-white/10 w-16 text-center">960.0</span>
+<span class="bg-white/5 px-2 py-1 rounded text-[10px] font-mono border border-white/10 w-16 text-center">540.0</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<label class="text-[11px] text-slate-400">Scale</label>
+<div class="flex items-center gap-2">
+<input class="w-24 h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<span class="bg-white/5 px-2 py-1 rounded text-[10px] font-mono border border-white/10 w-12 text-center">100%</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<label class="text-[11px] text-slate-400">Rotation</label>
+<div class="flex items-center gap-2">
+<span class="bg-white/5 px-2 py-1 rounded text-[10px] font-mono border border-white/10 w-12 text-center">0.0°</span>
+<span class="material-symbols-outlined !text-xs text-slate-600">rotate_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Compositing Section -->
+<div class="space-y-4 pt-4 border-t border-white/5">
+<div class="flex items-center justify-between">
+<h4 class="text-[10px] font-bold text-slate-400 tracking-wider">COMPOSITING</h4>
+<span class="material-symbols-outlined !text-sm text-slate-600">expand_less</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<label class="text-[11px] text-slate-400">Opacity</label>
+<div class="flex items-center gap-2">
+<input class="w-24 h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-primary" type="range" value="100"/>
+<span class="bg-white/5 px-2 py-1 rounded text-[10px] font-mono border border-white/10 w-12 text-center">100</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<label class="text-[11px] text-slate-400">Blend Mode</label>
+<div class="flex-1 ml-4 flex items-center justify-between bg-white/5 px-2 py-1 rounded text-[10px] border border-white/10">
+<span>Normal</span>
+<span class="material-symbols-outlined !text-xs">unfold_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Audio Mixer (Quick View) -->
+<div class="pt-4 border-t border-white/5">
+<h4 class="text-[10px] font-bold text-slate-400 tracking-wider mb-4">LEVELS</h4>
+<div class="flex justify-around items-end h-32 gap-4 px-2">
+<div class="flex flex-col items-center gap-1 h-full">
+<div class="w-4 flex-1 bg-white/5 rounded-t relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-emerald-500 h-[80%]"></div>
+<div class="absolute bottom-[80%] w-full h-[2px] bg-white"></div>
+</div>
+<span class="text-[8px] text-slate-500">A1</span>
+</div>
+<div class="flex flex-col items-center gap-1 h-full">
+<div class="w-4 flex-1 bg-white/5 rounded-t relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-emerald-500 h-[65%]"></div>
+</div>
+<span class="text-[8px] text-slate-500">A2</span>
+</div>
+<div class="flex flex-col items-center gap-1 h-full">
+<div class="w-4 flex-1 bg-white/5 rounded-t relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary h-[40%]"></div>
+</div>
+<span class="text-[8px] text-slate-500">M</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-3 bg-white/5 flex gap-2">
+<button class="flex-1 bg-primary/20 text-primary py-2 rounded text-[10px] font-bold border border-primary/30">ADD EFFECT</button>
+<button class="bg-white/5 hover:bg-white/10 p-2 rounded border border-white/10">
+<span class="material-symbols-outlined !text-sm">content_copy</span>
+</button>
+</div>
+</aside>
+</main>
+<!-- Bottom Status Bar -->
+<footer class="h-6 border-t border-white/10 bg-background-light dark:bg-background-dark px-4 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<div class="size-1.5 rounded-full bg-emerald-500"></div>
+<span class="text-[9px] text-slate-400 font-medium">SYSTEM READY</span>
+</div>
+<div class="h-3 w-px bg-white/10"></div>
+<span class="text-[9px] text-slate-500">Frame: 6,032</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[9px] text-slate-500">Proxy: ON</span>
+<span class="text-[9px] text-slate-500">CPU: 12%</span>
+<span class="text-[9px] text-slate-500 uppercase tracking-tighter">RENDER CACHE: 100%</span>
+</div>
+</footer>
+</body></html>

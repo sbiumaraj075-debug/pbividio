@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Studio Gray Advanced Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3b82f6",
+                        "studio-bg": "#2c2c2c",
+                        "studio-panel": "#383838",
+                        "studio-surface": "#454545",
+                        "studio-border": "#1a1a1a",
+                        "studio-text": "#d1d1d1",
+                        "studio-text-muted": "#8c8c8c",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.15rem", "lg": "0.25rem", "xl": "0.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 20;
+    font-size: 18px
+    }
+.filled-icon {
+    font-variation-settings: "FILL" 1
+    }
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px
+    }
+::-webkit-scrollbar-track {
+    background: #252525
+    }
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px
+    }
+.comparison-divider {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: ew-resize;
+    z-index: 10
+    }
+.comparison-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    background: #383838;
+    border: 1px solid #1a1a1a;
+    border-radius: 50%;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDi0-Dip7bD8t7L5bqpSyrtgr9xec2QLFFk8tRijkpM7mI-o6DhjstyOoS-or1Vf_6IvQshr3_Q2N0ZG26KW2lFi2BS5BHPN5ewNd-1i59vfQp2y6uB0-GjEJZ08v8lwDcyw8Cp6MXGbvhxTOG3lsiug9MoGYve83_SsHUSaLbSAP5lPV8ZZ-nbDE5YekskHDRWC2yGbVRClOQQkHmftD06g3zC4wMCgoVbcuW5SC1qfrwjLaAinZujmBGstk45XKjmvEg3qDOt7Yb7);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 14px
+    }
+.lut-preview-hover:hover .lut-overlay {
+    opacity: 1
+    }
+.vectorscope-grid {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 15px 15px
+    }</style>
+</head>
+<body class="bg-studio-bg font-display text-studio-text selection:bg-primary/50 h-screen overflow-hidden flex flex-col">
+<header class="flex items-center justify-between border-b border-studio-border bg-studio-panel px-4 py-1.5 h-12 shrink-0">
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2 text-studio-text">
+<span class="material-symbols-outlined text-primary text-2xl">movie_filter</span>
+<h2 class="text-[13px] font-semibold tracking-tight">Studio Gray Editor</h2>
+</div>
+<nav class="hidden md:flex items-center gap-4 border-l border-studio-border pl-5">
+<a class="text-studio-text-muted hover:text-studio-text text-[11px]" href="#">File</a>
+<a class="text-studio-text-muted hover:text-studio-text text-[11px]" href="#">Edit</a>
+<a class="text-studio-text-muted hover:text-studio-text text-[11px]" href="#">Clip</a>
+<a class="text-studio-text-muted hover:text-studio-text text-[11px]" href="#">Timeline</a>
+<a class="text-studio-text-muted hover:text-studio-text text-[11px]" href="#">Workspace</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-studio-bg border border-studio-border rounded px-2 py-0.5 gap-2">
+<span class="text-[9px] font-bold text-primary">ADVANCED</span>
+<span class="text-[10px] text-studio-text-muted border-l border-studio-border pl-2">Summer_Campaign_v03.edit</span>
+</div>
+<div class="flex gap-1.5">
+<button class="flex items-center justify-center rounded bg-primary px-3 h-8 text-white text-[11px] font-medium hover:brightness-110 transition-all">
+                Deliver
+            </button>
+<button class="flex items-center justify-center rounded w-8 h-8 bg-studio-surface border border-studio-border hover:bg-studio-bg transition-colors">
+<span class="material-symbols-outlined text-studio-text-muted">settings</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-sm size-8 ml-1 border border-studio-border" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBl9Nff-_qgMlHsReTdBQ6CcmUw6zET9PyLk-yUlSLNsSRIc8GghqGoWIlNlGI6uXjR-GeSKCv3XvwJ_GiM4L9K6LlirGFnXqqSakCnT2TapWeEBZO5RwrhmzX_OQ_IweXOAw2Q7iubCWuF4lYUXF1CxkZ5yldcSUGDipEA-gHG4yPhb5Uc_WKzETau3VS7iEINdBNOeiV-nHTbLolHo2gvotgujAwiGJjv5tGWi7LBp1nlv-C9hcQPIldgpvRkvZijPLiy6sD7fe29");'></div>
+</div>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<aside class="w-64 border-r border-studio-border bg-studio-panel flex flex-col shrink-0">
+<div class="px-4 py-3 border-b border-studio-border flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-wider text-studio-text-muted">Project Assets</span>
+<span class="material-symbols-outlined text-studio-text-muted cursor-pointer hover:text-studio-text">add_box</span>
+</div>
+<div class="p-3 bg-studio-bg/50">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-studio-text-muted text-sm">search</span>
+<input class="w-full bg-studio-bg border border-studio-border rounded py-1 pl-8 text-[11px] text-studio-text focus:border-primary focus:ring-0 outline-none placeholder:text-studio-text-muted/50" placeholder="Filter clips..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-2 space-y-1">
+<div class="flex items-center gap-3 p-2 rounded bg-studio-surface border border-studio-border">
+<div class="w-12 h-8 bg-cover bg-center rounded-sm shrink-0 border border-black/20" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXdYjl1V_xjeJ74Mu7EqRHKqkGLRTz1EDEJobWBDmksJsJDMbm2cPnx790WIL6k6-Cf12OCziFEY-tkgzLfSNzVxcI2fmrbbMaKwg-jlhgfBujSI_P3tjk6AJa2O7GjTholXb43e-kY-hlSlUPHS88L3Npxi0fGJ7jdqzSV_lvAExA558zTcQliecDNu-pLJNt2nn9LSb62OeFBeMGtfMoBmeXOip194ntXymUwmojV2sN__otsnU975AJC0lz-kkv7u2cSMJfxo-H');"></div>
+<div class="flex-1 min-w-0">
+<p class="text-[10px] font-medium truncate">A001_C002_Sunset.mp4</p>
+<p class="text-[9px] text-studio-text-muted">00:12:04 • 24fps</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded hover:bg-studio-surface border border-transparent hover:border-studio-border transition-colors cursor-pointer group">
+<div class="w-12 h-8 bg-cover bg-center rounded-sm shrink-0 border border-black/20" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0ot9MDo4oE57yp4OIjP643hX9GA322Y9dGBkjGrRYsehQzqYUpY7Eot-cVRZI5PZAdjp9Ngmq38MphTNorwRzfobLqYGuHQaBNQt_dYN2RhxXWMKhZMHmXfMkxEqSBtutUmmRxOz0NegU_wMchB92cdAuu1dQD-weEAYmU4xWcqIFgzfeEWgJieWcitbuuu2way2rtp-P_NiDQ9MiOvRlJYCuiFgm6TLDUYt4NkFFwJ9L5VehVgvglshXEVO_NrfUzVaRnNJ25tY7');"></div>
+<div class="flex-1 min-w-0">
+<p class="text-[10px] font-medium truncate group-hover:text-studio-text">A001_C015_Aerial.mp4</p>
+<p class="text-[9px] text-studio-text-muted">00:08:15 • 24fps</p>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2 text-studio-text-muted hover:bg-studio-surface rounded transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm">folder</span>
+<span class="text-[10px] font-medium">Rendered_Proxies</span>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col overflow-hidden bg-studio-bg">
+<div class="flex h-[62%] min-h-[450px]">
+<div class="flex-1 p-3 flex flex-col gap-3">
+<div class="flex items-center justify-between text-[11px] font-medium text-studio-text-muted">
+<div class="flex items-center gap-3">
+<span class="text-studio-text bg-studio-surface px-2 py-0.5 rounded">Program Monitor</span>
+<span class="text-[10px] opacity-70">UHD 3840x2160</span>
+</div>
+<div class="flex items-center gap-1 bg-studio-panel p-0.5 rounded border border-studio-border">
+<button class="px-2 py-1 rounded hover:bg-studio-surface text-[10px] transition-colors">Comparison</button>
+<button class="px-2 py-1 rounded bg-studio-surface text-primary border border-studio-border text-[10px]">Reference</button>
+</div>
+<div class="font-mono text-[13px] text-primary">00:00:37:12</div>
+</div>
+<div class="relative flex-1 group bg-black rounded shadow-inner overflow-hidden border border-studio-border">
+<div class="absolute inset-0 flex">
+<div class="relative w-1/2 h-full overflow-hidden border-r border-white/10">
+<div class="absolute inset-0 bg-cover bg-center grayscale brightness-75" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDee5g8_Q5f3ELLVea5KqR6XpRFodHFJ5wYV1VT-S12olBTxHioT7QGMdI1BKhsvGtrm8L6y7rG_j3RaDOzzzw0FFpUNEVBwv0TiXzCRBYJuQ5jwSSFeINsuahAYxlwCkPMM4KZeuC0nrH465Dq2kNEiTgmiHuPDonQAJksGWQyABWUey2stR-gJUIy1UvB8sj8YCwQqYg9ae_faH_gSJB4pK6Ts6w6erSZR1rnRCz-4Ar8y3nhvlwMbXJGwAFrMkty4bVdxDQkGltk');"></div>
+<div class="absolute top-3 left-3 bg-studio-panel/80 backdrop-blur px-2 py-0.5 rounded text-[9px] border border-studio-border text-studio-text-muted">RAW</div>
+</div>
+<div class="relative w-1/2 h-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDee5g8_Q5f3ELLVea5KqR6XpRFodHFJ5wYV1VT-S12olBTxHioT7QGMdI1BKhsvGtrm8L6y7rG_j3RaDOzzzw0FFpUNEVBwv0TiXzCRBYJuQ5jwSSFeINsuahAYxlwCkPMM4KZeuC0nrH465Dq2kNEiTgmiHuPDonQAJksGWQyABWUey2stR-gJUIy1UvB8sj8YCwQqYg9ae_faH_gSJB4pK6Ts6w6erSZR1rnRCz-4Ar8y3nhvlwMbXJGwAFrMkty4bVdxDQkGltk');"></div>
+<div class="absolute top-3 right-3 bg-primary/20 backdrop-blur px-2 py-0.5 rounded text-[9px] border border-primary/40 text-primary font-bold">POST-LUT</div>
+</div>
+</div>
+<div class="comparison-divider"></div>
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-6 bg-studio-panel/90 backdrop-blur-md px-5 py-2 rounded-full border border-studio-border opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-xl">
+<span class="material-symbols-outlined cursor-pointer text-studio-text-muted hover:text-studio-text">step</span>
+<div class="size-8 flex items-center justify-center rounded-full bg-studio-surface text-studio-text cursor-pointer hover:bg-studio-bg border border-studio-border transition-all">
+<span class="material-symbols-outlined filled-icon">play_arrow</span>
+</div>
+<span class="material-symbols-outlined cursor-pointer text-studio-text-muted hover:text-studio-text">step</span>
+</div>
+</div>
+</div>
+<div class="w-96 border-l border-studio-border bg-studio-panel flex flex-col shrink-0">
+<div class="flex items-center bg-studio-bg border-b border-studio-border text-[10px] font-bold uppercase tracking-tight">
+<div class="flex-1 py-3 text-center text-studio-text-muted hover:text-studio-text transition-colors cursor-pointer border-r border-studio-border">Color Wheels</div>
+<div class="flex-1 py-3 text-center text-primary bg-studio-panel border-b border-primary">LUT Browser</div>
+<div class="flex-1 py-3 text-center text-studio-text-muted hover:text-studio-text transition-colors cursor-pointer border-l border-studio-border">Scopes</div>
+</div>
+<div class="flex-1 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-studio-border bg-studio-surface/20">
+<div class="flex items-center justify-between mb-3">
+<span class="text-[10px] text-studio-text-muted uppercase font-bold tracking-widest">Collections</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-sm text-studio-text-muted cursor-pointer hover:text-studio-text">sort</span>
+<span class="material-symbols-outlined text-sm text-studio-text-muted cursor-pointer hover:text-studio-text">settings_input_component</span>
+</div>
+</div>
+<div class="flex gap-1.5 overflow-x-auto pb-1">
+<button class="px-3 py-1 bg-primary text-white rounded text-[10px] font-medium shadow-sm">Cinematic</button>
+<button class="px-3 py-1 bg-studio-surface hover:bg-studio-bg border border-studio-border text-studio-text-muted rounded text-[10px] font-medium transition-colors">Vintage</button>
+<button class="px-3 py-1 bg-studio-surface hover:bg-studio-bg border border-studio-border text-studio-text-muted rounded text-[10px] font-medium transition-colors">Utility</button>
+<button class="px-3 py-1 bg-studio-surface hover:bg-studio-bg border border-studio-border text-studio-text-muted rounded text-[10px] font-medium transition-colors">User</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<div class="grid grid-cols-2 gap-3">
+<div class="group cursor-pointer lut-preview-hover">
+<div class="relative aspect-video rounded-sm overflow-hidden border border-studio-border bg-black shadow-lg mb-1.5">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXdYjl1V_xjeJ74Mu7EqRHKqkGLRTz1EDEJobWBDmksJsJDMbm2cPnx790WIL6k6-Cf12OCziFEY-tkgzLfSNzVxcI2fmrbbMaKwg-jlhgfBujSI_P3tjk6AJa2O7GjTholXb43e-kY-hlSlUPHS88L3Npxi0fGJ7jdqzSV_lvAExA558zTcQliecDNu-pLJNt2nn9LSb62OeFBeMGtfMoBmeXOip194ntXymUwmojV2sN__otsnU975AJC0lz-kkv7u2cSMJfxo-H'); filter: contrast(1.1) saturate(1.2) hue-rotate(-5deg);"></div>
+<div class="lut-overlay absolute inset-0 bg-primary/20 opacity-0 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+<div class="px-2 py-1 bg-studio-panel/80 border border-studio-border rounded text-[8px] font-bold text-white tracking-widest">PREVIEW</div>
+</div>
+</div>
+<div class="flex justify-between items-center px-0.5">
+<span class="text-[10px] font-medium text-studio-text group-hover:text-primary transition-colors">Cine-Blue 709</span>
+<span class="material-symbols-outlined text-xs text-studio-text-muted/40 group-hover:text-primary">favorite</span>
+</div>
+</div>
+<div class="group cursor-pointer lut-preview-hover">
+<div class="relative aspect-video rounded-sm overflow-hidden border border-studio-border bg-black shadow-lg mb-1.5">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXdYjl1V_xjeJ74Mu7EqRHKqkGLRTz1EDEJobWBDmksJsJDMbm2cPnx790WIL6k6-Cf12OCziFEY-tkgzLfSNzVxcI2fmrbbMaKwg-jlhgfBujSI_P3tjk6AJa2O7GjTholXb43e-kY-hlSlUPHS88L3Npxi0fGJ7jdqzSV_lvAExA558zTcQliecDNu-pLJNt2nn9LSb62OeFBeMGtfMoBmeXOip194ntXymUwmojV2sN__otsnU975AJC0lz-kkv7u2cSMJfxo-H'); filter: sepia(0.2) contrast(1.1) brightness(1.05);"></div>
+<div class="lut-overlay absolute inset-0 bg-primary/20 opacity-0 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+<div class="px-2 py-1 bg-studio-panel/80 border border-studio-border rounded text-[8px] font-bold text-white tracking-widest">PREVIEW</div>
+</div>
+</div>
+<div class="flex justify-between items-center px-0.5">
+<span class="text-[10px] font-medium text-studio-text group-hover:text-primary transition-colors">Warm Desert V2</span>
+<span class="material-symbols-outlined text-xs text-studio-text-muted/40 group-hover:text-primary">favorite</span>
+</div>
+</div>
+<div class="group cursor-pointer lut-preview-hover">
+<div class="relative aspect-video rounded-sm overflow-hidden border border-studio-border bg-black shadow-lg mb-1.5">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXdYjl1V_xjeJ74Mu7EqRHKqkGLRTz1EDEJobWBDmksJsJDMbm2cPnx790WIL6k6-Cf12OCziFEY-tkgzLfSNzVxcI2fmrbbMaKwg-jlhgfBujSI_P3tjk6AJa2O7GjTholXb43e-kY-hlSlUPHS88L3Npxi0fGJ7jdqzSV_lvAExA558zTcQliecDNu-pLJNt2nn9LSb62OeFBeMGtfMoBmeXOip194ntXymUwmojV2sN__otsnU975AJC0lz-kkv7u2cSMJfxo-H'); filter: saturate(1.3) contrast(1.15);"></div>
+<div class="lut-overlay absolute inset-0 bg-primary/20 opacity-0 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+<div class="px-2 py-1 bg-studio-panel/80 border border-studio-border rounded text-[8px] font-bold text-white tracking-widest">PREVIEW</div>
+</div>
+</div>
+<div class="flex justify-between items-center px-0.5">
+<span class="text-[10px] font-medium text-studio-text group-hover:text-primary transition-colors">Vivid Chrome</span>
+<span class="material-symbols-outlined text-xs text-studio-text-muted/40 group-hover:text-primary">favorite</span>
+</div>
+</div>
+<div class="group cursor-pointer lut-preview-hover">
+<div class="relative aspect-video rounded-sm overflow-hidden border border-studio-border bg-black shadow-lg mb-1.5">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXdYjl1V_xjeJ74Mu7EqRHKqkGLRTz1EDEJobWBDmksJsJDMbm2cPnx790WIL6k6-Cf12OCziFEY-tkgzLfSNzVxcI2fmrbbMaKwg-jlhgfBujSI_P3tjk6AJa2O7GjTholXb43e-kY-hlSlUPHS88L3Npxi0fGJ7jdqzSV_lvAExA558zTcQliecDNu-pLJNt2nn9LSb62OeFBeMGtfMoBmeXOip194ntXymUwmojV2sN__otsnU975AJC0lz-kkv7u2cSMJfxo-H'); filter: grayscale(1) contrast(1.2);"></div>
+<div class="lut-overlay absolute inset-0 bg-primary/20 opacity-0 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+<div class="px-2 py-1 bg-studio-panel/80 border border-studio-border rounded text-[8px] font-bold text-white tracking-widest">PREVIEW</div>
+</div>
+</div>
+<div class="flex justify-between items-center px-0.5">
+<span class="text-[10px] font-medium text-studio-text group-hover:text-primary transition-colors">Silver Noir</span>
+<span class="material-symbols-outlined text-xs text-studio-text-muted/40 group-hover:text-primary">favorite</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-3 bg-studio-surface/10 border-t border-studio-border shrink-0">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[9px] text-studio-text-muted uppercase font-bold tracking-widest">Monitor Scopes</span>
+<span class="material-symbols-outlined text-[14px] text-studio-text-muted">settings</span>
+</div>
+<div class="grid grid-cols-2 gap-2 h-14">
+<div class="bg-studio-bg border border-studio-border rounded relative flex items-end px-1 pb-1 overflow-hidden">
+<div class="flex items-end gap-[1px] w-full h-full opacity-40">
+<div class="w-1 h-[40%] bg-blue-400/80"></div>
+<div class="w-1 h-[65%] bg-blue-400/80"></div>
+<div class="w-1 h-[25%] bg-blue-400/80"></div>
+<div class="w-1 h-[80%] bg-blue-400/80"></div>
+<div class="w-1 h-[55%] bg-blue-400/80"></div>
+<div class="w-1 h-[45%] bg-blue-400/80"></div>
+</div>
+</div>
+<div class="bg-studio-bg border border-studio-border rounded relative flex items-center justify-center overflow-hidden">
+<div class="w-10 h-10 rounded-full border border-studio-text-muted/10 vectorscope-grid flex items-center justify-center">
+<div class="w-6 h-4 bg-primary/10 blur-md rounded-full rotate-45"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col border-t border-studio-border">
+<div class="flex items-center justify-between px-3 py-1.5 border-b border-studio-border bg-studio-panel">
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-primary bg-studio-surface rounded border border-studio-border shadow-sm">
+<span class="material-symbols-outlined text-base filled-icon">near_me</span>
+</button>
+<button class="p-1.5 text-studio-text-muted hover:text-studio-text transition-colors">
+<span class="material-symbols-outlined text-base">content_cut</span>
+</button>
+<div class="h-4 w-px bg-studio-border mx-2"></div>
+<button class="flex items-center gap-2 px-2.5 py-1 bg-studio-surface border border-studio-border rounded text-[10px] font-bold text-studio-text-muted">
+<span class="material-symbols-outlined text-xs filled-icon text-primary">auto_fix_high</span> Snapping
+                    </button>
+</div>
+<div class="flex items-center gap-3 text-[11px] font-mono">
+<span class="text-studio-text-muted bg-studio-bg px-2 py-0.5 rounded border border-studio-border">IN: 00:00:10:00</span>
+<span class="text-primary font-bold">00:00:37:12</span>
+</div>
+</div>
+<div class="flex-1 overflow-hidden relative bg-studio-bg">
+<div class="h-full overflow-x-auto overflow-y-auto">
+<div class="min-w-[4000px] h-full flex flex-col">
+<div class="h-6 bg-studio-panel border-b border-studio-border flex items-end">
+<div class="w-40 shrink-0 border-r border-studio-border h-full bg-studio-surface/50"></div>
+<div class="flex-1 flex items-end px-4 gap-[200px] text-[9px] text-studio-text-muted font-mono pb-1">
+<span>00:00:00:00</span>
+<span>00:00:15:00</span>
+<span>00:00:30:00</span>
+<span>00:00:45:00</span>
+</div>
+</div>
+<div class="flex h-12 border-b border-studio-border bg-studio-bg">
+<div class="w-40 sticky left-0 z-20 bg-studio-panel border-r border-studio-border px-3 flex items-center justify-between shrink-0">
+<span class="text-[10px] font-bold text-studio-text-muted">V1</span>
+<div class="flex gap-2 text-studio-text-muted/50">
+<span class="material-symbols-outlined text-sm cursor-pointer hover:text-primary">visibility</span>
+<span class="material-symbols-outlined text-sm cursor-pointer hover:text-primary">lock</span>
+</div>
+</div>
+<div class="flex-1 relative flex items-center px-0">
+<div class="absolute left-[300px] w-96 h-9 bg-primary/20 border border-primary/40 rounded-sm flex items-center px-2 group cursor-pointer shadow-sm">
+<div class="w-8 h-6 bg-cover rounded-xs mr-2 border border-white/10" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXdYjl1V_xjeJ74Mu7EqRHKqkGLRTz1EDEJobWBDmksJsJDMbm2cPnx790WIL6k6-Cf12OCziFEY-tkgzLfSNzVxcI2fmrbbMaKwg-jlhgfBujSI_P3tjk6AJa2O7GjTholXb43e-kY-hlSlUPHS88L3Npxi0fGJ7jdqzSV_lvAExA558zTcQliecDNu-pLJNt2nn9LSb62OeFBeMGtfMoBmeXOip194ntXymUwmojV2sN__otsnU975AJC0lz-kkv7u2cSMJfxo-H');"></div>
+<span class="text-[9px] font-semibold text-studio-text uppercase tracking-tight">A001_C002_Sunset.mp4</span>
+<span class="ml-auto material-symbols-outlined text-primary text-[10px] filled-icon">palette</span>
+</div>
+</div>
+</div>
+<div class="flex h-12 border-b border-studio-border bg-studio-bg/40">
+<div class="w-40 sticky left-0 z-20 bg-studio-panel border-r border-studio-border px-3 flex items-center justify-between shrink-0">
+<span class="text-[10px] font-bold text-studio-text-muted">A1</span>
+<div class="flex gap-2 text-studio-text-muted/50">
+<span class="material-symbols-outlined text-sm cursor-pointer hover:text-emerald-500">volume_up</span>
+<span class="material-symbols-outlined text-sm cursor-pointer hover:text-primary">lock</span>
+</div>
+</div>
+<div class="flex-1 relative flex items-center">
+<div class="absolute left-[300px] w-96 h-8 bg-emerald-500/10 border border-emerald-500/30 rounded-sm flex flex-col justify-center px-2 overflow-hidden">
+<div class="flex items-center gap-[1px] h-3 opacity-30">
+<div class="w-[2px] h-[40%] bg-emerald-400"></div><div class="w-[2px] h-[70%] bg-emerald-400"></div><div class="w-[2px] h-[30%] bg-emerald-400"></div><div class="w-[2px] h-[80%] bg-emerald-400"></div><div class="w-[2px] h-[50%] bg-emerald-400"></div><div class="w-[2px] h-[90%] bg-emerald-400"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute left-[650px] top-0 bottom-0 w-px bg-red-500 z-30 pointer-events-none shadow-[0_0_8px_rgba(239,68,68,0.5)]">
+<div class="absolute -top-1 -left-[5px] w-[11px] h-3 bg-red-500 rounded-b-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="h-6 bg-studio-panel border-t border-studio-border px-4 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<div class="size-2 rounded-full bg-emerald-500 border border-emerald-600/50"></div>
+<span class="text-[9px] text-studio-text-muted font-bold uppercase tracking-widest">Live Engine</span>
+</div>
+<span class="text-[9px] text-studio-text-muted/50 border-l border-studio-border pl-4 uppercase tracking-tighter">Proxy Mode: On</span>
+</div>
+<div class="flex items-center gap-5 text-[9px] text-studio-text-muted/60 font-medium uppercase tracking-widest">
+<span class="flex items-center gap-1.5"><span class="size-1 bg-studio-text-muted/30 rounded-full"></span> CPU: 14%</span>
+<span class="flex items-center gap-1.5"><span class="size-1 bg-studio-text-muted/30 rounded-full"></span> VRAM: 3.2 GB</span>
+<span class="text-studio-text-muted/40">v4.2.0-stable</span>
+</div>
+</footer>
+
+</body></html>

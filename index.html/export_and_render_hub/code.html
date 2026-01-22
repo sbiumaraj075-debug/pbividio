@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Export and Render Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #282e39; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #3f4756; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col font-display">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#282e39] px-6 py-3 bg-background-light dark:bg-background-dark">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">movie_filter</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Export &amp; Render Hub</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-[#9ca6ba] hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Projects</a>
+<a class="text-[#9ca6ba] hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Media</a>
+<a class="text-[#9ca6ba] hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Edit</a>
+<a class="text-primary text-sm font-medium leading-normal border-b-2 border-primary" href="#">Export</a>
+</div>
+<div class="flex gap-2">
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 w-10 bg-[#282e39] text-white hover:bg-[#3f4756] transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 w-10 bg-[#282e39] text-white hover:bg-[#3f4756] transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3-f45GozjTnXgbsXjG05XoMWZcC75h_xCaJPEMuVxTZwOXJjeCY_oafxNBm5SW8EtQu0pJK1HKAIB0yTauVwyLl2PXFD18H21TGlFC7sa1uxclmfgh_uEZ8JFTpqOVUv5gEj0AXEqvfRvjqo7VDgioAiVfPP74ZOZO2JouEN_ZfnIKPWW4Y0qo5yBXm3KbkDkxvEHIdjq6hH-u7agR3X-P06R9VEgWCyjof-md-c7bN2eMy24WbORR_7JJGNxzKyu8DpZtIiHkrDa");'></div>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-64 border-r border-[#282e39] flex flex-col justify-between p-4 bg-background-light dark:bg-background-dark">
+<div class="flex flex-col gap-6">
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Render Engine</h1>
+<p class="text-[#9ca6ba] text-xs font-normal leading-normal">v2.4.1 Professional</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary border border-primary/20">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Presets</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#9ca6ba] hover:bg-[#282e39] hover:text-white rounded-lg transition-all">
+<span class="material-symbols-outlined">settings_input_component</span>
+<p class="text-sm font-medium leading-normal">Advanced</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#9ca6ba] hover:bg-[#282e39] hover:text-white rounded-lg transition-all">
+<span class="material-symbols-outlined">view_list</span>
+<p class="text-sm font-medium leading-normal">Queue</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#9ca6ba] hover:bg-[#282e39] hover:text-white rounded-lg transition-all">
+<span class="material-symbols-outlined">history</span>
+<p class="text-sm font-medium leading-normal">History</p>
+</div>
+</div>
+</div>
+<div class="bg-[#1e232e] p-3 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<p class="text-xs text-[#9ca6ba]">Storage</p>
+<p class="text-xs text-white">75%</p>
+</div>
+<div class="h-1.5 w-full bg-[#282e39] rounded-full">
+<div class="h-full w-3/4 bg-primary rounded-full"></div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Side: Preview & Info -->
+<div class="flex-1 p-6 overflow-y-auto custom-scrollbar">
+<div class="max-w-4xl mx-auto space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-white text-2xl font-bold tracking-tight">Final Preview</h2>
+<span class="px-3 py-1 bg-green-500/10 text-green-500 text-xs font-bold rounded-full border border-green-500/20">READY</span>
+</div>
+<!-- MediaPlayer -->
+<div class="relative flex flex-col bg-black rounded-xl overflow-hidden shadow-2xl group border border-[#282e39]">
+<div class="relative flex items-center justify-center aspect-video bg-cover bg-center" data-alt="Cinematic video preview frame" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuXb_8rppMkoIHrl73ymtXXnIntZ_k96SSpQxNabkdSmnTpFF1DrnB2emsCOYUvjSnw_Wa6AitcxNRo54nrNCMI3bRNcrSSyVxd-Sl90LL0Nzdk09AfJDqs3Gk_CL_VcqPVd_VajLNOsatzTiTQpOq8y9qoYpC6rh6mmKMUAEeMN_axewvL3B_jZa6iXc9e31wIjbfZm9r1Vi5RZZgyZe6ZfgfVJTIy5hKvcRvaJC5o5NCyEebMq5jhEEUrwPvlG9PkQsgcbvcI5bX");'>
+<button class="flex shrink-0 items-center justify-center rounded-full size-20 bg-black/50 text-white hover:bg-primary/80 transition-all transform group-hover:scale-110">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1">play_arrow</span>
+</button>
+<div class="absolute inset-x-0 bottom-0 px-6 py-4 bg-gradient-to-t from-black/80 to-transparent">
+<div class="flex h-1 items-center justify-center mb-4 group/slider cursor-pointer">
+<div class="h-full flex-1 rounded-full bg-primary relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 size-3 rounded-full bg-white shadow-lg"></div>
+</div>
+<div class="h-full w-1/3 rounded-full bg-white/20"></div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<p class="text-white text-sm font-mono leading-normal tracking-wider">00:37:12</p>
+<span class="text-white/40">/</span>
+<p class="text-white/40 text-sm font-mono leading-normal tracking-wider">02:23:45</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/70 hover:text-white cursor-pointer text-xl">volume_up</span>
+<span class="material-symbols-outlined text-white/70 hover:text-white cursor-pointer text-xl">fullscreen</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card: File Details -->
+<div class="bg-[#1e232e] border border-[#282e39] rounded-xl p-6">
+<div class="flex items-start justify-between">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">description</span>
+<p class="text-white text-xl font-bold leading-tight">Project_Commercial_v4_Master.mp4</p>
+</div>
+<div class="grid grid-cols-3 gap-6 mt-4">
+<div class="space-y-1">
+<p class="text-[#9ca6ba] text-xs uppercase font-bold tracking-wider">Resolution</p>
+<p class="text-white text-base">3840 x 2160 (4K)</p>
+</div>
+<div class="space-y-1">
+<p class="text-[#9ca6ba] text-xs uppercase font-bold tracking-wider">Frame Rate</p>
+<p class="text-white text-base">24.00 fps</p>
+</div>
+<div class="space-y-1">
+<p class="text-[#9ca6ba] text-xs uppercase font-bold tracking-wider">Estimated Size</p>
+<p class="text-primary text-base font-bold">1.24 GB</p>
+</div>
+</div>
+</div>
+<button class="flex items-center gap-2 text-[#9ca6ba] hover:text-white px-3 py-1 rounded border border-[#282e39] transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+<span class="text-sm">Rename</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Export Settings -->
+<div class="w-[400px] border-l border-[#282e39] bg-background-light dark:bg-[#111318] flex flex-col overflow-y-auto custom-scrollbar">
+<div class="p-6 space-y-8">
+<!-- Section Header -->
+<div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight">Export Presets</h2>
+<p class="text-[#9ca6ba] text-sm mt-1">Quick optimizations for social platforms</p>
+</div>
+<!-- Social Presets Grid -->
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-primary bg-primary/5 text-white transition-all">
+<span class="material-symbols-outlined text-2xl mb-2">video_library</span>
+<span class="text-xs font-bold uppercase tracking-widest">YouTube</span>
+<span class="text-[10px] text-primary mt-1">4K HDR</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-[#282e39] hover:border-[#3f4756] text-[#9ca6ba] hover:text-white transition-all">
+<span class="material-symbols-outlined text-2xl mb-2">smartphone</span>
+<span class="text-xs font-bold uppercase tracking-widest">TikTok</span>
+<span class="text-[10px] mt-1">9:16 Vertical</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-[#282e39] hover:border-[#3f4756] text-[#9ca6ba] hover:text-white transition-all">
+<span class="material-symbols-outlined text-2xl mb-2">photo_camera</span>
+<span class="text-xs font-bold uppercase tracking-widest">Instagram</span>
+<span class="text-[10px] mt-1">1:1 Square</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-[#282e39] hover:border-[#3f4756] text-[#9ca6ba] hover:text-white transition-all">
+<span class="material-symbols-outlined text-2xl mb-2">more_horiz</span>
+<span class="text-xs font-bold uppercase tracking-widest">Custom</span>
+<span class="text-[10px] mt-1">Advanced Settings</span>
+</button>
+</div>
+<!-- Advanced Settings -->
+<div class="space-y-6">
+<h3 class="text-white text-sm font-bold uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">tune</span>
+                            Advanced Settings
+                        </h3>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-[#9ca6ba] text-xs font-medium">Resolution</label>
+<select class="w-full bg-[#282e39] border-none rounded-lg text-sm text-white focus:ring-2 focus:ring-primary py-2.5">
+<option>3840 x 2160 (4K Ultra HD)</option>
+<option>1920 x 1080 (Full HD)</option>
+<option>1280 x 720 (HD)</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-[#9ca6ba] text-xs font-medium">Frame Rate</label>
+<select class="w-full bg-[#282e39] border-none rounded-lg text-sm text-white focus:ring-2 focus:ring-primary py-2.5">
+<option>24.00 fps</option>
+<option>30.00 fps</option>
+<option>60.00 fps</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[#9ca6ba] text-xs font-medium">Format</label>
+<select class="w-full bg-[#282e39] border-none rounded-lg text-sm text-white focus:ring-2 focus:ring-primary py-2.5">
+<option>H.264 (MP4)</option>
+<option>ProRes 422</option>
+<option>HEVC (H.265)</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-[#9ca6ba] text-xs font-medium">Target Bitrate (Mbps)</label>
+<span class="text-primary text-xs font-bold">45 Mbps</span>
+</div>
+<input class="w-full h-1.5 bg-[#282e39] rounded-lg appearance-none cursor-pointer accent-primary" max="100" min="1" type="range" value="45"/>
+</div>
+<div class="pt-4 border-t border-[#282e39]">
+<div class="flex items-center justify-between">
+<label class="text-sm font-medium">Hardware Encoding</label>
+<div class="w-10 h-5 bg-primary rounded-full relative cursor-pointer">
+<div class="absolute right-0.5 top-0.5 size-4 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar / Progress -->
+<footer class="bg-background-light dark:bg-[#1a1f29] border-t border-[#282e39] px-6 py-4">
+<div class="max-w-[1440px] mx-auto flex items-center gap-8">
+<div class="flex-1">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg animate-pulse">cloud_upload</span>
+<p class="text-sm font-medium">Exporting Rendering Queue...</p>
+<p class="text-[#9ca6ba] text-xs font-normal">ETA: 02m 45s</p>
+</div>
+<p class="text-primary text-sm font-bold">64%</p>
+</div>
+<div class="h-2 w-full bg-[#282e39] rounded-full overflow-hidden">
+<div class="h-full w-[64%] bg-primary rounded-full relative shadow-[0_0_10px_rgba(13,89,242,0.5)]"></div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 h-12 rounded-lg bg-[#282e39] text-white font-bold text-sm hover:bg-[#3f4756] transition-all">
+                    Add to Queue
+                </button>
+<button class="px-8 h-12 rounded-lg bg-primary text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary/90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">rocket_launch</span>
+                    Start Export
+                </button>
+</div>
+</div>
+</footer>
+</body></html>

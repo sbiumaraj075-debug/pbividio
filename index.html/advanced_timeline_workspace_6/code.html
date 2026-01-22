@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced Timeline Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1f2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3a4253;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a5468;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30 h-screen overflow-hidden flex flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 bg-background-dark px-6 py-2 h-14 shrink-0">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3 text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined text-3xl">movie_filter</span>
+</div>
+<h2 class="text-white text-md font-bold leading-tight tracking-[-0.015em]">ProEdit Studio</h2>
+</div>
+<nav class="hidden md:flex items-center gap-4 border-l border-white/10 pl-6">
+<a class="text-white/70 hover:text-white text-xs font-medium" href="#">File</a>
+<a class="text-white/70 hover:text-white text-xs font-medium" href="#">Edit</a>
+<a class="text-white/70 hover:text-white text-xs font-medium" href="#">Sequence</a>
+<a class="text-white/70 hover:text-white text-xs font-medium" href="#">Graphics</a>
+<a class="text-white/70 hover:text-white text-xs font-medium" href="#">Window</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-[#1e2533] rounded-lg px-2 py-1 gap-1">
+<span class="text-[10px] font-bold text-primary px-1">PRO</span>
+<span class="text-xs text-white/50 border-l border-white/10 pl-2">V-Summer_Commercial_v2.prproj</span>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-primary text-white text-xs font-bold transition-all hover:bg-primary/80">
+<span class="material-symbols-outlined mr-2">upload</span> Export
+                </button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-white/5 text-white hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ml-2" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBl9Nff-_qgMlHsReTdBQ6CcmUw6zET9PyLk-yUlSLNsSRIc8GghqGoWIlNlGI6uXjR-GeSKCv3XvwJ_GiM4L9K6LlirGFnXqqSakCnT2TapWeEBZO5RwrhmzX_OQ_IweXOAw2Q7iubCWuF4lYUXF1CxkZ5yldcSUGDipEA-gHG4yPhb5Uc_WKzETau3VS7iEINdBNOeiV-nHTbLolHo2gvotgujAwiGJjv5tGWi7LBp1nlv-C9hcQPIldgpvRkvZijPLiy6sD7fe29");'></div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Side Media Bin -->
+<aside class="w-64 border-r border-white/10 bg-background-dark flex flex-col shrink-0">
+<div class="p-4 flex flex-col h-full">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold uppercase tracking-wider text-white/50">Media Pool</span>
+<span class="material-symbols-outlined text-white/50 cursor-pointer hover:text-white">add_circle</span>
+</div>
+<div class="relative mb-4">
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-white/40 text-sm">search</span>
+<input class="w-full bg-white/5 border-none rounded-lg py-1.5 pl-8 text-xs text-white placeholder:text-white/30 focus:ring-1 focus:ring-primary" placeholder="Search assets..." type="text"/>
+</div>
+<div class="flex-1 overflow-y-auto space-y-3 pr-2">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-primary/10 border border-primary/20">
+<div class="w-12 h-8 bg-cover bg-center rounded" data-alt="Video clip thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXdYjl1V_xjeJ74Mu7EqRHKqkGLRTz1EDEJobWBDmksJsJDMbm2cPnx790WIL6k6-Cf12OCziFEY-tkgzLfSNzVxcI2fmrbbMaKwg-jlhgfBujSI_P3tjk6AJa2O7GjTholXb43e-kY-hlSlUPHS88L3Npxi0fGJ7jdqzSV_lvAExA558zTcQliecDNu-pLJNt2nn9LSb62OeFBeMGtfMoBmeXOip194ntXymUwmojV2sN__otsnU975AJC0lz-kkv7u2cSMJfxo-H');"></div>
+<div class="flex-1 min-w-0">
+<p class="text-[11px] font-medium truncate">A001_C002_Sunset.mp4</p>
+<p class="text-[9px] text-white/40">00:12:04 • 4K</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+<div class="w-12 h-8 bg-cover bg-center rounded" data-alt="Landscape aerial video" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0ot9MDo4oE57yp4OIjP643hX9GA322Y9dGBkjGrRYsehQzqYUpY7Eot-cVRZI5PZAdjp9Ngmq38MphTNorwRzfobLqYGuHQaBNQt_dYN2RhxXWMKhZMHmXfMkxEqSBtutUmmRxOz0NegU_wMchB92cdAuu1dQD-weEAYmU4xWcqIFgzfeEWgJieWcitbuuu2way2rtp-P_NiDQ9MiOvRlJYCuiFgm6TLDUYt4NkFFwJ9L5VehVgvglshXEVO_NrfUzVaRnNJ25tY7');"></div>
+<div class="flex-1 min-w-0">
+<p class="text-[11px] font-medium truncate">A001_C015_Aerial.mp4</p>
+<p class="text-[9px] text-white/40">00:08:15 • 4K</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+<div class="w-12 h-8 bg-cover bg-center rounded" data-alt="Person walking in city" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1K2m5Vj_ay2k7rXjePX6HnpRiZUuRb32HuIh8bJBB-TAcCI8x13sVdfvGp182nnc-JIb_JrEpjAnSlNUPEZE9s5_1kmqLnlAfhEhBLg6Dc5W5QQooKMqYKK1YGH4birmEvaAjlyOld7DbAtZdPYGC3gt2Dz8pQOYdHmtFgpj1BIqU5lFeDvPtT0m6li5XXm9KFlWJspA2mneTHQGcFKgo6j3Z6yLTnz6Rs72vfZ9LbjofjVQW2hHy9TCRXK-PMNHCjoCGiK-SrqBv');"></div>
+<div class="flex-1 min-w-0">
+<p class="text-[11px] font-medium truncate">A001_C022_Street.mp4</p>
+<p class="text-[9px] text-white/40">00:45:10 • 4K</p>
+</div>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 text-white/40">
+<span class="material-symbols-outlined text-sm">folder</span>
+<span class="text-[11px]">Audio_Assets</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 text-white/40">
+<span class="material-symbols-outlined text-sm">folder</span>
+<span class="text-[11px]">VFX_Renders</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Content: Preview & Timeline -->
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- Top Half: Preview and Utility -->
+<div class="flex h-1/2 min-h-[300px]">
+<!-- MediaPlayer Section -->
+<div class="flex-1 p-4 flex flex-col gap-4 border-b border-white/5">
+<div class="flex items-center justify-between text-xs font-medium text-white/60">
+<div class="flex items-center gap-4">
+<span class="text-white">Summer_Timeline</span>
+<span class="bg-white/5 px-2 py-0.5 rounded">4K 23.976 fps</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-primary font-mono text-sm tracking-widest">00:00:37:12</span>
+<span class="text-white/30">/</span>
+<span class="text-white/40 font-mono text-sm tracking-widest">00:02:23:00</span>
+</div>
+</div>
+<div class="relative flex-1 group">
+<div class="w-full h-full rounded-lg bg-black flex items-center justify-center overflow-hidden border border-white/5">
+<div class="absolute inset-0 bg-cover bg-center opacity-90" data-alt="Main video preview monitor" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDee5g8_Q5f3ELLVea5KqR6XpRFodHFJ5wYV1VT-S12olBTxHioT7QGMdI1BKhsvGtrm8L6y7rG_j3RaDOzzzw0FFpUNEVBwv0TiXzCRBYJuQ5jwSSFeINsuahAYxlwCkPMM4KZeuC0nrH465Dq2kNEiTgmiHuPDonQAJksGWQyABWUey2stR-gJUIy1UvB8sj8YCwQqYg9ae_faH_gSJB4pK6Ts6w6erSZR1rnRCz-4Ar8y3nhvlwMbXJGwAFrMkty4bVdxDQkGltk');"></div>
+<!-- Safe Areas Overlay (Optional styling) -->
+<div class="absolute inset-4 border border-white/5 pointer-events-none border-dashed"></div>
+<!-- Control HUD (Floating) -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-6 bg-black/60 backdrop-blur-md px-6 py-2 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined cursor-pointer text-white/70 hover:text-white">first_page</span>
+<span class="material-symbols-outlined cursor-pointer text-white/70 hover:text-white">fast_rewind</span>
+<div class="size-10 flex items-center justify-center rounded-full bg-primary text-white cursor-pointer hover:bg-primary/80 transition-colors">
+<span class="material-symbols-outlined filled-icon">play_arrow</span>
+</div>
+<span class="material-symbols-outlined cursor-pointer text-white/70 hover:text-white">fast_forward</span>
+<span class="material-symbols-outlined cursor-pointer text-white/70 hover:text-white">last_page</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Utility Panel -->
+<div class="w-80 border-l border-white/10 bg-background-dark flex flex-col">
+<div class="flex items-center border-b border-white/10 text-[11px] font-bold">
+<div class="flex-1 py-3 text-center border-b-2 border-primary bg-primary/5 cursor-pointer">COLOR</div>
+<div class="flex-1 py-3 text-center text-white/40 hover:text-white transition-colors cursor-pointer">MIXER</div>
+<div class="flex-1 py-3 text-center text-white/40 hover:text-white transition-colors cursor-pointer">EFFECTS</div>
+</div>
+<div class="p-4 flex flex-col gap-6 overflow-y-auto">
+<!-- Color Wheels Placeholder -->
+<div class="space-y-4">
+<p class="text-[10px] text-white/50 uppercase tracking-widest font-bold">Primary Wheels</p>
+<div class="grid grid-cols-3 gap-2">
+<div class="flex flex-col items-center gap-2">
+<div class="aspect-square w-full rounded-full border-2 border-white/10 bg-gradient-to-tr from-blue-900/40 via-purple-900/40 to-red-900/40 relative">
+<div class="absolute top-1/2 left-1/2 size-1.5 bg-white rounded-full -translate-x-1/2 -translate-y-1/2 shadow-[0_0_10px_white]"></div>
+</div>
+<span class="text-[10px] text-white/60">Lift</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="aspect-square w-full rounded-full border-2 border-white/10 bg-gradient-to-tr from-blue-900/40 via-purple-900/40 to-red-900/40 relative">
+<div class="absolute top-1/4 left-1/3 size-1.5 bg-white rounded-full shadow-[0_0_10px_white]"></div>
+</div>
+<span class="text-[10px] text-white/60">Gamma</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="aspect-square w-full rounded-full border-2 border-white/10 bg-gradient-to-tr from-blue-900/40 via-purple-900/40 to-red-900/40 relative">
+<div class="absolute bottom-1/3 right-1/4 size-1.5 bg-white rounded-full shadow-[0_0_10px_white]"></div>
+</div>
+<span class="text-[10px] text-white/60">Gain</span>
+</div>
+</div>
+</div>
+<!-- Sliders -->
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-[10px] mb-1">
+<span class="text-white/60">Temperature</span>
+<span class="text-primary">5600K</span>
+</div>
+<div class="h-1 bg-white/10 rounded-full overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 w-2/3 bg-primary"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] mb-1">
+<span class="text-white/60">Tint</span>
+<span class="text-white/40">0</span>
+</div>
+<div class="h-1 bg-white/10 rounded-full"></div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] mb-1">
+<span class="text-white/60">Saturation</span>
+<span class="text-primary">115</span>
+</div>
+<div class="h-1 bg-white/10 rounded-full overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 w-[80%] bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Half: Timeline Area -->
+<div class="flex-1 flex flex-col bg-[#0b0e14]">
+<!-- Timeline Header / Breadcrumbs & Tools -->
+<div class="flex items-center justify-between px-4 py-2 border-y border-white/5 bg-background-dark/50">
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-primary bg-primary/20 rounded-lg">
+<span class="material-symbols-outlined text-sm filled-icon">near_me</span>
+</button>
+<button class="p-1.5 text-white/60 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">content_cut</span>
+</button>
+<button class="p-1.5 text-white/60 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">hand_gesture</span>
+</button>
+<button class="p-1.5 text-white/60 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">edit_square</span>
+</button>
+<div class="h-4 w-px bg-white/10 mx-2"></div>
+<button class="flex items-center gap-2 px-3 py-1 bg-primary text-[11px] font-bold rounded-lg">
+<span class="material-symbols-outlined text-xs filled-icon">auto_fix_high</span> Snapping
+                        </button>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono text-white/40">
+<span class="text-white/80">00:00:37:12</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-sm cursor-pointer">zoom_out</span>
+<div class="w-32 h-1 bg-white/10 rounded-full mt-2 self-center relative overflow-hidden">
+<div class="absolute left-0 inset-y-0 w-1/2 bg-white/30"></div>
+</div>
+<span class="material-symbols-outlined text-sm cursor-pointer">zoom_in</span>
+</div>
+</div>
+</div>
+<!-- Timeline Ruler & Tracks -->
+<div class="flex-1 flex flex-col overflow-hidden relative">
+<!-- Tracks Scroll Container -->
+<div class="flex-1 overflow-x-auto overflow-y-auto">
+<div class="min-w-[2000px]">
+<!-- Timeline Ruler -->
+<div class="h-6 bg-background-dark/80 border-b border-white/10 flex items-end">
+<div class="flex-1 flex items-end px-4 gap-20">
+<span class="text-[9px] text-white/30 font-mono">00:00:00</span>
+<span class="text-[9px] text-white/30 font-mono">00:00:15</span>
+<span class="text-[9px] text-white/30 font-mono">00:00:30</span>
+<span class="text-[9px] text-white/30 font-mono">00:00:45</span>
+<span class="text-[9px] text-white/30 font-mono">00:01:00</span>
+<span class="text-[9px] text-white/30 font-mono">00:01:15</span>
+<span class="text-[9px] text-white/30 font-mono">00:01:30</span>
+<span class="text-[9px] text-white/30 font-mono">00:01:45</span>
+<span class="text-[9px] text-white/30 font-mono">00:02:00</span>
+</div>
+</div>
+<!-- Video Track 1 -->
+<div class="flex h-12 border-b border-white/5 items-center">
+<div class="w-48 sticky left-0 z-10 bg-[#0b0e14] border-r border-white/10 px-4 flex items-center gap-3 shrink-0">
+<span class="text-[10px] font-bold text-white/40 w-4">V1</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-xs text-white/40 cursor-pointer">visibility</span>
+<span class="material-symbols-outlined text-xs text-white/40 cursor-pointer">lock</span>
+</div>
+</div>
+<div class="flex-1 flex items-center relative h-full">
+<!-- Playhead vertical line -->
+<div class="absolute left-[37.5%] top-0 bottom-0 w-px bg-primary z-20">
+<div class="absolute -top-1 -left-1.5 w-3 h-3 bg-primary rotate-45"></div>
+</div>
+<!-- Clip A -->
+<div class="absolute left-0 w-48 h-10 bg-indigo-500/30 border border-indigo-400/50 rounded flex items-center px-2">
+<div class="w-8 h-6 bg-cover rounded-sm mr-2" data-alt="Clip frame A" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqOfOVwWyQPpdozR9RiFK1MV6_OC8baFc_BhN5khGH0I7WZeC8sPrze7uCh86yopgdC3RM05ZXdNP3aSt-DxxYVsmvtmnDFangBTTGCvjDQHXGffPw1NSlBiHIQ-Nxeu7FS0QNILK6G9lk_muD0_0VOoWT8ct6k8XE-nccTaMCe6S4J5QSes3Lv43KbTDfHy1Yr1owgchwSW-bdR-wnrwbqHSB1PvF3_WoHQ53wCQY9VI3sZ5ui18DB6miRiYKuGu1-mkeFoCI3gq9');"></div>
+<span class="text-[10px] font-medium truncate">C002_Sunset</span>
+</div>
+<!-- Clip B (Selected) -->
+<div class="absolute left-52 w-64 h-10 bg-primary/40 border-2 border-primary rounded flex items-center px-2">
+<div class="w-8 h-6 bg-cover rounded-sm mr-2" data-alt="Clip frame B" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCT_nNXvRu6N_rVQiVnh0gqe-EuDKOlyCtdnUyh0sLkpIGHJOxE7lJcRXqIEDbDoc_ijRVvZqqmWOD6eYu7KYflKTI7zc-YdZ_wSUuw4o9TbsYfihK_C-SsnBjQreTHHIhLDINqwJDbgI9aEA5m5ubNUKALU-40XXEdjI7wg5Od2FPMfYs5YP--KWNYBUrTT7VAhNpHrZpk9whOb-sKwczIiNg7zsZlBBHA86BIRylWJyrNzhWTpdMDa6mYj0D-6r1B2J9XrHy85rtP');"></div>
+<span class="text-[10px] font-bold">C015_Aerial_Hero</span>
+</div>
+<!-- Clip C -->
+<div class="absolute left-[480px] w-80 h-10 bg-indigo-500/30 border border-indigo-400/50 rounded flex items-center px-2">
+<div class="w-8 h-6 bg-cover rounded-sm mr-2" data-alt="Clip frame C" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAgcoiILPZLt5tBK123Vj1M8GxlNtSCEiLQezdufDg7TqWrEFklwojMNfWhULeG2oGfJai_dMA0bEHfTgVkT0v0mtXdtQnLxcbgOWq9qRN0pw1IdOFPKj3ralQS0eHtJ0FDuifGw6c8yry-_kaFtzHOgGqwriu_Le0L_cNDX9_fMGfjKttjHh0ezjR9ZB-O1Pf2Pk4nuvT_VDMaAlSH8-tvgkd-T1EQQuk-6HUFdWzKsL-r7LjwldHdyV-UmGVXnPkVrpeQ1-7GM5B');"></div>
+<span class="text-[10px] font-medium truncate">C022_Street_Vibe</span>
+</div>
+</div>
+</div>
+<!-- Video Track 2 -->
+<div class="flex h-12 border-b border-white/5 items-center">
+<div class="w-48 sticky left-0 z-10 bg-[#0b0e14] border-r border-white/10 px-4 flex items-center gap-3 shrink-0">
+<span class="text-[10px] font-bold text-white/40 w-4">V2</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-xs text-white/40 cursor-pointer">visibility</span>
+<span class="material-symbols-outlined text-xs text-white/40 cursor-pointer">lock</span>
+</div>
+</div>
+<div class="flex-1 relative h-full">
+<div class="absolute left-80 w-32 h-10 bg-purple-500/20 border border-purple-400/40 rounded flex items-center px-2 mt-1">
+<span class="text-[10px] font-medium">Text_Overlay_01</span>
+</div>
+</div>
+</div>
+<!-- Audio Divider -->
+<div class="h-2 bg-white/5 border-b border-white/10"></div>
+<!-- Audio Track 1 -->
+<div class="flex h-12 border-b border-white/5 items-center">
+<div class="w-48 sticky left-0 z-10 bg-[#0b0e14] border-r border-white/10 px-4 flex items-center gap-3 shrink-0">
+<span class="text-[10px] font-bold text-white/40 w-4">A1</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-xs text-white/40 cursor-pointer">volume_up</span>
+<span class="text-[10px] text-white/40 cursor-pointer font-bold">M</span>
+<span class="text-[10px] text-white/40 cursor-pointer font-bold">S</span>
+</div>
+</div>
+<div class="flex-1 relative h-full">
+<div class="absolute left-0 w-[800px] h-8 mt-2 bg-emerald-500/20 border border-emerald-400/30 rounded flex items-center overflow-hidden">
+<!-- Waveform Visualizer simulation -->
+<div class="flex items-end gap-0.5 px-2 w-full opacity-50">
+<div class="h-3 w-px bg-emerald-400"></div><div class="h-6 w-px bg-emerald-400"></div><div class="h-2 w-px bg-emerald-400"></div><div class="h-5 w-px bg-emerald-400"></div><div class="h-4 w-px bg-emerald-400"></div><div class="h-7 w-px bg-emerald-400"></div><div class="h-2 w-px bg-emerald-400"></div><div class="h-5 w-px bg-emerald-400"></div><div class="h-8 w-px bg-emerald-400"></div><div class="h-3 w-px bg-emerald-400"></div><div class="h-5 w-px bg-emerald-400"></div><div class="h-4 w-px bg-emerald-400"></div><div class="h-6 w-px bg-emerald-400"></div><div class="h-1 w-px bg-emerald-400"></div><div class="h-4 w-px bg-emerald-400"></div><div class="h-3 w-px bg-emerald-400"></div><div class="h-7 w-px bg-emerald-400"></div><div class="h-2 w-px bg-emerald-400"></div><div class="h-5 w-px bg-emerald-400"></div><div class="h-8 w-px bg-emerald-400"></div>
+<!-- Repeat Pattern -->
+<div class="h-3 w-px bg-emerald-400"></div><div class="h-6 w-px bg-emerald-400"></div><div class="h-2 w-px bg-emerald-400"></div><div class="h-5 w-px bg-emerald-400"></div><div class="h-4 w-px bg-emerald-400"></div><div class="h-7 w-px bg-emerald-400"></div><div class="h-2 w-px bg-emerald-400"></div><div class="h-5 w-px bg-emerald-400"></div><div class="h-8 w-px bg-emerald-400"></div><div class="h-3 w-px bg-emerald-400"></div><div class="h-5 w-px bg-emerald-400"></div><div class="h-4 w-px bg-emerald-400"></div><div class="h-6 w-px bg-emerald-400"></div><div class="h-1 w-px bg-emerald-400"></div><div class="h-4 w-px bg-emerald-400"></div><div class="h-3 w-px bg-emerald-400"></div><div class="h-7 w-px bg-emerald-400"></div><div class="h-2 w-px bg-emerald-400"></div><div class="h-5 w-px bg-emerald-400"></div><div class="h-8 w-px bg-emerald-400"></div>
+</div>
+<span class="absolute left-2 text-[9px] font-bold text-emerald-400">Main_Background_Score.wav</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer / Status Bar -->
+<footer class="h-6 bg-[#1a1f2e] border-t border-white/5 px-4 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<div class="size-2 rounded-full bg-emerald-500"></div>
+<span class="text-[10px] text-white/50 uppercase font-bold tracking-tighter">System Ready</span>
+</div>
+<span class="text-[10px] text-white/30 border-l border-white/5 pl-4">Drop frames: 0</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] text-white/40">
+<span>RAM: 4.2GB / 16GB</span>
+<span>GPU Acceleration: Enabled</span>
+</div>
+</footer>
+</body></html>
